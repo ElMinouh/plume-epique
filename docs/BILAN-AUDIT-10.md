@@ -20,6 +20,10 @@ La CI a échoué sur l'étape « npm audit » (tests et parcours navigateur au v
 de `vendor/` en 3.4.17 (jsDelivr `dompurify@3.4.17/dist/purify.min.js`, ligne `sourceMappingURL` finale retirée comme pour la 3.4.16, vérifié
 octet pour octet sur l'ancienne version), `package.json`/`package-lock.json`, `index.html`, `sw.js`, `vendor/SHA256SUMS`, tests qui citent le nom du fichier.
 
+## Hors lot : DOMPurify 3.5.1 (v9.102.0, 07/12/2026)
+
+Alertes Dependabot 9 à 12 (contournement de `SAFE_FOR_TEMPLATES`, corrigé en 3.4.18 / 3.5.0) : sans effet sur Plume (l'option n'est utilisée nulle part), mais mise à jour de la copie de `vendor/` en 3.5.1 (copie exacte du paquet npm, ligne `sourceMappingURL` finale retirée, `vendor-compare-npm.cjs` : identique). Alertes undici 3, 5, 6, 7, 8 : lock seul (7.30.0 → 7.30.5, dépendance de test via jsdom).
+
 ## Conclusion (19/11/2026)
 
 7 lots livrés en versions 9.90.0 → 9.96.0 (plus 9.90.1, correctif de sécurité DOMPurify hors lot, et 9.95.1, finition de l'accueil).
