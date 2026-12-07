@@ -383,3 +383,43 @@ test.describe('Parcours navigateur', () => {
     expect(critiques, JSON.stringify(critiques)).toEqual([]);
   });
 });
+
+// v10.0.0 (AUD-03-001/007, point 5 du bilan AUD-09) : la bulle « Sauvegarde automatique » de la première ouverture ne doit
+// jamais empêcher d'atteindre « Compte » (menu déroulé) ni flotter sur le titre quand « Système » est rangé dans « ⋯ ».
+test.describe('Bulle de première configuration', () => {
+  test('ordinateur : le menu Compte déroulé reste cliquable, la bulle se retire', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await ouvrirBibliotheque(page);
+    const bulle = page.locator('#setup-tour-bubble');
+    await expect(bulle).toBeVisible();
+    await page.click('#library-account-btn');
+    await expect(page.locator('#library-logout-btn')).toBeVisible();
+    await expect(bulle).toBeHidden();
+    const pris = await page.evaluate(() => {
+      const r = document.getElementById('library-logout-btn').getBoundingClientRect();
+      const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!e && (e.id === 'library-logout-btn' || !!e.closest('#library-logout-btn'));
+    });
+    expect(pris).toBe(true);
+  });
+
+  test('téléphone : la bulle indique le menu ⋯ sans cacher « Nouveau projet » ni le bouton ⋯', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await ouvrirBibliotheque(page);
+    const bulle = page.locator('#setup-tour-bubble');
+    await expect(bulle).toBeVisible();
+    await expect(page.locator('#setup-tour-text')).toContainText('⋯');
+    const g = await page.evaluate(() => {
+      const r = id => document.getElementById(id).getBoundingClientRect();
+      const b = r('setup-tour-bubble');
+      const croise = o => !(b.right <= o.left || b.left >= o.right || b.bottom <= o.top || b.top >= o.bottom);
+      return { surPlus: croise(r('library-topbar-more-btn')), surNouveau: croise(r('library-new-btn')),
+               dansEcran: b.top >= 0 && b.bottom <= window.innerHeight && b.right <= window.innerWidth,
+               debord: document.documentElement.scrollWidth - window.innerWidth };
+    });
+    expect(g.surPlus).toBe(false);
+    expect(g.surNouveau).toBe(false);
+    expect(g.dansEcran).toBe(true);
+    expect(g.debord).toBeLessThanOrEqual(0);
+  });
+});

@@ -175,6 +175,6 @@ describe('version', () => {
   it('v9.53.0 ou plus : APP_VERSION et cache du service worker identiques', () => {
     const ver = read('js/router.js').match(/const APP_VERSION = '([^']+)'/)[1];
     expect(read('sw.js')).toContain("'plume-epique-v" + ver + "'");
-    expect(ver.split('.').map(Number)[1]).toBeGreaterThanOrEqual(53);
+    expect(Number(ver.split('.')[0]) >= 10 ? 999 : Number(ver.split('.')[1])).toBeGreaterThanOrEqual(53);
   });
 });

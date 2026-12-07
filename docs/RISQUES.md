@@ -23,6 +23,7 @@ Les dates de réexamen sont proposées (trois mois) et valent tant que le propri
 | Aucun jalon reconnu hors objectif du jour ni bilan de fin de séance (AUD-11-003, AUD-11-009) | Refusé (lot 3 annulé) | 19/11/2026 | Le propriétaire n'en veut pas ; l'objectif du jour, la série et le sprint suffisent | 18/02/2027 |
 | Pas de carte « Reprendre » à l'accueil de la bibliothèque ni de pistes contextuelles pour découvrir les fonctions après l'accueil (AUD-11-006, AUD-11-010) | Refusé (lot 6 annulé) | 07/12/2026 | Le propriétaire n'en veut pas ; la reprise au curseur et les missions d'accueil suffisent | 07/03/2027 |
 | Aucune contrainte d'écriture facultative contre la page blanche, aucun rappel `.ics` de reprise, aucune aide « envoyer à un lecteur » (AUD-11-012, 013, 014) | Refusé (lot 8 annulé) | 07/12/2026 | Le propriétaire n'en veut pas ; le choix sans notification reste cohérent avec la ligne du produit | 07/03/2027 |
+| Stockage persistant du navigateur non demandé (`navigator.storage.persist()`), pas de mise en garde pour les profils sans synchronisation (AUD-12 / DEC-002) | Refusé | 07/12/2026 | Le propriétaire n'en veut pas ; la synchronisation, la sauvegarde GitHub et les exports restent les filets | 07/03/2027 |
 | Une seule personne maintient le produit | Assumé | 18/10/2026 | Projet personnel | Sans objet ; limiter la surface fonctionnelle (AUD-09-010) |
 
 Effet cumulé à garder en tête : la clé de synchro est exposée, la clé de données peut rester en clair en session, la question

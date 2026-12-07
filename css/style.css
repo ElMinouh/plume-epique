@@ -514,6 +514,8 @@ select.gate-field{height:38px;}
 /* v9.41.0 (AUD-03-007) : jamais deux bulles à la fois, jamais au-dessus d'une fenêtre. La bulle
    « Sauvegarde » n'a de sens que sur la bibliothèque. */
 body:not(.library-mode) #setup-tour-bubble.active,
+/* v10.0.0 : jamais par-dessus un menu de l'en-tête ouvert (Compte, Aide, ⋯). */
+body:has(.toolbar-menu.open) #setup-tour-bubble.active,
 body:has(.gn-modal-overlay, #my-profile-overlay.active, #manage-profiles-overlay.active, #confirm-modal-overlay.active, #doc-trash-overlay.active, #profile-gate[style*="flex"]) #setup-tour-bubble.active{display:none;}
 
 /* ── Visite guidée complète (audit v7.39.0) ── */

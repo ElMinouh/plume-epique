@@ -509,16 +509,30 @@ function startSetupTour() {
   // de la bibliothèque (fulltour.js) — alors qu'il s'agit d'une fenêtre
   // totalement distincte et sans lien avec elle. Fenêtre détachée : plus de
   // numérotation, juste ce qu'il faut faire et à quoi ça sert.
-  showSetupBubble('#library-system-btn', "Avant d'écrire, configurons la sauvegarde automatique de vos projets sur GitHub — cliquez ici pour l'ouvrir.", 'Sauvegarde automatique');
+  showSetupBubble('#library-system-btn', "Avant d'écrire, configurons la sauvegarde automatique de vos projets sur GitHub — cliquez ici pour l'ouvrir.", 'Sauvegarde automatique',
+    { selecteur: '#library-topbar-more-btn', texte: "Avant d'écrire, configurons la sauvegarde automatique de vos projets sur GitHub — ouvrez le menu ⋯, puis « Système »." });
 }
 
-function showSetupBubble(targetSel, text, counter) {
+// v10.0.0 (AUD-03-001/007, point 5 du bilan AUD-09) : la bulle visait un bouton parfois invisible. Sur téléphone, « Système »
+// est rangé dans le menu « ⋯ » : le rectangle du bouton valait 0 et la bulle flottait en haut de l'écran, sur le titre.
+// Cible de repli et texte adapté quand la cible n'est pas affichée. Sur ordinateur, la bulle est masquée tant qu'un menu de
+// l'en-tête est ouvert (style.css) : elle recouvrait « Compte » et « Aide » une fois déroulés.
+function showSetupBubble(targetSel, text, counter, repli) {
   const bubble = document.getElementById('setup-tour-bubble');
-  const target = document.querySelector(targetSel);
+  let target = document.querySelector(targetSel);
+  let enBas = false;
+  if (repli && (!target || !target.getClientRects().length)) {
+    const alt = document.querySelector(repli.selecteur);
+    if (alt && alt.getClientRects().length) { target = alt; text = repli.texte; enBas = true; }
+  }
   document.getElementById('setup-tour-text').textContent = text;
   document.getElementById('setup-tour-counter').textContent = counter;
   bubble.classList.add('active');
-  if (target) {
+  bubble.style.bottom = 'auto';
+  if (enBas) {
+    // Téléphone : sous le bouton ⋯, la bulle cacherait « Nouveau projet » ; en bas de l'écran elle ne cache rien d'utile.
+    bubble.style.top = 'auto'; bubble.style.bottom = '12px'; bubble.style.left = '12px';
+  } else if (target) {
     const r = target.getBoundingClientRect();
     bubble.style.top = Math.max(10, Math.min(window.innerHeight-160, r.bottom + 12)) + 'px';
     bubble.style.left = Math.max(10, Math.min(window.innerWidth-280, r.left)) + 'px';

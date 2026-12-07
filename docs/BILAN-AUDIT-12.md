@@ -1,0 +1,11 @@
+# Bilan de l'audit AUD-12 (méta-audit stratégique)
+
+Audit du 07/12/2026 sur la v9.104.0 : 32 décisions (DEC-001 à DEC-032), score 60/100 aux notes d'audit, environ 74 estimé, verdict « mise en production possible sous conditions », aucune décision P0. Rapport : `Claude outputs/Audit-12/` (hors dépôt). Le rapport de l'audit 2 manquait : ses conclusions propres sont « non vérifiables ».
+
+| Décision | Contenu | Version | État |
+|---|---|---|---|
+| DEC-002 | Stockage persistant et mise en garde sans synchronisation | — | **refusé par le propriétaire le 07/12/2026** (voir `docs/RISQUES.md`) |
+| DEC-006 | Bulle « Configuration initiale » : défaut reproduit (ordinateur : bulle par-dessus les menus Compte et Aide déroulés ; téléphone : bulle flottante sur l'en-tête, visant un bouton caché). Menu ouvert = bulle retirée ; repli sur le bouton ⋯, bulle en bas ; 2 parcours navigateur | 10.0.0 | livré |
+| Autres (DEC-001, 003 à 005, 007 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
+
+Note de version : 10.0.0 est un choix du propriétaire (07/12/2026) ; aucune rupture de format de données.
