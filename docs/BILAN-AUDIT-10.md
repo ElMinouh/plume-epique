@@ -24,6 +24,10 @@ octet pour octet sur l'ancienne version), `package.json`/`package-lock.json`, `i
 
 Alertes Dependabot 9 à 12 (contournement de `SAFE_FOR_TEMPLATES`, corrigé en 3.4.18 / 3.5.0) : sans effet sur Plume (l'option n'est utilisée nulle part), mais mise à jour de la copie de `vendor/` en 3.5.1 (copie exacte du paquet npm, ligne `sourceMappingURL` finale retirée, `vendor-compare-npm.cjs` : identique). Alertes undici 3, 5, 6, 7, 8 : lock seul (7.30.0 → 7.30.5, dépendance de test via jsdom).
 
+## Hors lot : outils et icônes (v9.103.0, 07/12/2026)
+
+PR Dependabot 17, 20 et 21 reprises à la main : `actions/setup-node` 7.1.0 (empreinte `949feb2…`, vérifiée sur le tag), outils de test (`@playwright/test` 1.65.1, `axe-core` 4.14.1, `fake-indexeddb` 6.2.8, `vitest` 5.1.2), `lucide-static` 1.82.0 (sprite régénéré : 6 icônes redessinées, dont brain, route, smartphone). Playwright 1.65 exige `npx playwright install chromium`.
+
 ## Conclusion (19/11/2026)
 
 7 lots livrés en versions 9.90.0 → 9.96.0 (plus 9.90.1, correctif de sécurité DOMPurify hors lot, et 9.95.1, finition de l'accueil).
