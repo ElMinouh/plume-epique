@@ -61,4 +61,10 @@ describe('AUD-09-007 / 016 : documents de cadrage', () => {
   it('le bilan 06 ne présente plus la rotation comme « prévue » sans mise à jour', () => {
     expect(read('docs/BILAN-AUDIT-06.md')).toMatch(/rotation a été refusée par le propriétaire le 12\/10\/2026/);
   });
+  it('PRODUIT.md écrit le cap et ses déclencheurs de réouverture (AUD-12 DEC-004)', () => {
+    const p = read('docs/PRODUIT.md');
+    expect(p).toMatch(/## Cap : outil d'écriture familial durable/);
+    expect(p).toMatch(/rouvert/);
+    expect(p).toMatch(/plusieurs foyers sur un même serveur/);
+  });
 });

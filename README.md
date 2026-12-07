@@ -12,7 +12,7 @@ Application web d'aide à l'écriture de romans, avec un module de **romans grap
 | Document | Contenu |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Architecture, conventions, règles de travail (lots, versions, tests locaux, mise à jour du README) |
-| [`docs/PRODUIT.md`](docs/PRODUIT.md) | Public visé, échelle maximale, non-objectifs : le cadre des audits et des décisions (AUD-09-007) |
+| [`docs/PRODUIT.md`](docs/PRODUIT.md) | Public visé, échelle maximale, non-objectifs et cap (outil familial durable, déclencheurs de réouverture) : le cadre des audits et des décisions (AUD-09-007) |
 | [`docs/GLOSSAIRE.md`](docs/GLOSSAIRE.md) | Les mots de l'interface (projet / manuscrit…), la voix et les règles d'écriture des messages (AUD-09-005) |
 | [`docs/RISQUES.md`](docs/RISQUES.md) | Registre des risques acceptés (décision, date, réexamen) et des actions ouvertes (AUD-09-016) |
 | [`docs/EXPLOITATION.md`](docs/EXPLOITATION.md) | Déployer, revenir en arrière, restaurer, changer la clé de synchro, quotas, journaux |

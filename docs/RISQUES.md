@@ -37,8 +37,8 @@ l'appareil). Ce n'est pas nul, mais c'est cohérent avec un usage familial (`doc
 | Action | Origine | État |
 |---|---|---|
 | Jeton Cloudflare de la CI avec droit de lire D1 | AUD-07 lot 1 | **Fait** : le workflow « Surveillance du quota D1 » réussit (exécution du 17/10/2026) |
-| Moniteur de disponibilité externe (UptimeRobot) sur `/health`, mot-clé `"ok":true`, 5 min | AUD-07-016 | Non vérifiable depuis le poste : confirmer |
-| Copier `C:\Secrets\Plume\PASSPHRASE-SAUVEGARDE.txt` dans un gestionnaire de mots de passe ; lancer `node scripts/sauvegarder-d1.cjs` chaque semaine | AUD-07-017 | Le fichier est présent ; la copie dans le gestionnaire est non vérifiable : confirmer |
+| Moniteur de disponibilité externe (UptimeRobot) sur `/health`, mot-clé `"ok":true`, 5 min | AUD-07-016 | `/health` répond `{"ok":true}` (07/12/2026) ; moniteur externe : **à créer ou confirmer par le propriétaire** (demandé le 07/12/2026, AUD-12 DEC-003) |
+| Copier `C:\Secrets\Plume\PASSPHRASE-SAUVEGARDE.txt` dans un gestionnaire de mots de passe ; lancer `node scripts/sauvegarder-d1.cjs` chaque semaine | AUD-07-017, AUD-12 DEC-003 | **Écart constaté le 07/12/2026** : la dernière sauvegarde datait du 16/10/2026 (objectif de reprise de 7 jours dépassé). Sauvegarde refaite le 07/12/2026 (`plume-sync-2026-12-07.sql.enc`). Régularité : rappel de calendrier hebdomadaire à la charge du propriétaire (option 1 retenue) ; la revue trimestrielle (DEC-007) la contrôlera. Copie de la phrase secrète dans le gestionnaire : **à confirmer par le propriétaire** |
 | Purger les anciennes versions OneDrive du fichier de clé | AUD-06-012 | Non fait, lié à la décision ci-dessus (rotation refusée) |
 | Tests avec 3 à 5 vraies personnes, appareils réels, lecteurs d'écran | AUD-03-035, AUD-05, AUD-08-025 | Non fait (hors code) |
 | Trusted Types (rapport) : repoussé « une fois les `innerHTML` assainis » | AUD-06-022 | Non vérifié : à contrôler au lot 7 de l'AUD-09 |

@@ -29,6 +29,19 @@ et que le propriétaire a décidé de le garder (voir `docs/RISQUES.md`).
   confidentialité, quotas), pas une suite d'audits.
 - Paliers de 100 à 100 000 utilisateurs (AUD-07-021 : constaté, assumé).
 
+## Cap : outil d'écriture familial durable (décision du 07/12/2026, AUD-12 DEC-004)
+
+Plume vise l'**excellence pour un foyer** (20 profils au plus, quelques manuscrits par profil). Il ne vise **pas** le statut de
+référence nationale ou internationale. Les exigences d'un service public (conformité d'éditeur, paliers de 100 à 100 000
+utilisateurs, plusieurs langues, support, financement) sont hors périmètre ; un audit qui les exige est « hors périmètre »
+au sens de ce document, pas « à corriger ».
+
+Le cap est **rouvert** (nouvelle décision du propriétaire, puis nouvel audit de cohérence) si l'un de ces événements se produit :
+plusieurs foyers sur un même serveur ; ouverture au public ou inscription ouverte ; mineurs sans adulte responsable ;
+langue autre que le français ; changement de modèle d'hébergement (fin des offres gratuites, passage à un plan payant).
+Une ambition de référence supposerait d'abord : revue externe de la cryptographie et du Worker de synchronisation, isolement
+par foyer sur le serveur, politique de confidentialité d'éditeur, interface en plusieurs langues (voir `docs/BILAN-AUDIT-12.md`).
+
 ## Conséquences sur les critères de qualité
 
 | Sujet | Critère retenu |
