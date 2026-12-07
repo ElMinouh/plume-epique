@@ -17,7 +17,7 @@
 // Les deux vivent dans des contextes séparés (page vs Service Worker), ils
 // ne peuvent pas se partager une même variable.
 // ═══════════════════════════════════════════════════════
-const APP_VERSION = '9.99.0';
+const APP_VERSION = '9.100.0';
 
 // ═══════════════════════════════════════════════════════
 // INDEXEDDB

@@ -72,6 +72,7 @@ function dailyWordsSeries(n, totalW) {
 function refreshThemedCharts() {
   const c = chartPalette()[0];
   try {
+    if (typeof longChart !== 'undefined' && longChart) { const d = longChart.data.datasets[0]; d.borderColor = c; d.backgroundColor = withAlpha(c, .5); longChart.update('none'); }
     if (typeof sessionChart !== 'undefined' && sessionChart) { const d = sessionChart.data.datasets[0]; d.borderColor = c; d.backgroundColor = withAlpha(c, .5); sessionChart.update('none'); }
     if (typeof tensionChart !== 'undefined' && tensionChart) { const d = tensionChart.data.datasets[0]; d.borderColor = c; d.backgroundColor = withAlpha(c, .08); if (tensionChart.data.datasets[1]) tensionChart.data.datasets[1].borderColor = chartPalette()[1]; tensionChart.update('none'); }
   } catch (e) { /* purement cosmétique */ }
@@ -368,6 +369,77 @@ function streakNote(streak, best) {
   return '';
 }
 
+// v9.100.0 (AUD-11-004) : progression sur la durée, calculée depuis db.sessionStats et db.activeDays existants (aucun
+// champ de plus, rien à synchroniser). Comparaison à soi-même uniquement : jamais d'autre point de repère que l'historique
+// de l'auteur. Trois vues : 12 semaines (graphique + tableau), 12 mois (liste), « depuis le début » (résumé).
+let longChart;
+const LONG_WEEKS = 12, LONG_MONTHS = 12;
+function weeklyWordsSeries(nWeeks, totalW) {
+  const jours = dailyWordsSeries(nWeeks * 7, totalW), out = [];
+  for (let w = 0; w < nWeeks; w++) out.push(jours.slice(w * 7, w * 7 + 7).reduce((a, b) => a + b, 0));
+  return out;
+}
+function weekLabels(nWeeks) {
+  const out = [];
+  for (let w = nWeeks - 1; w >= 0; w--) { const d = new Date(); d.setDate(d.getDate() - (w * 7 + 6)); out.push(d.toLocaleDateString('fr', { day: 'numeric', month: 'short' })); }
+  return out;
+}
+// Par mois civil (le mois en cours inclus) : mots écrits et jours d'écriture. Remonte au plus à 366 jours.
+function monthlyStats(nMonths, totalW) {
+  const stats = db.sessionStats || {}, active = db.activeDays || {};
+  const jours = dailyWordsSeries(366, totalW), res = [], idx = {};
+  for (let m = nMonths - 1; m >= 0; m--) {
+    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - m);
+    const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    idx[key] = res.length; res.push({ key, label: d.toLocaleDateString('fr', { month: 'long', year: 'numeric' }), words: 0, days: 0 });
+  }
+  const d = new Date(); d.setDate(d.getDate() - 365);
+  for (let i = 0; i < 366; i++) {
+    const k = dateKey(d), mk = k.slice(0, 7);
+    if (mk in idx) { const r = res[idx[mk]]; r.words += jours[i] || 0; if (isWritingDay(k, stats, active)) r.days++; }
+    d.setDate(d.getDate() + 1);
+  }
+  return res;
+}
+// Depuis le premier jour connu : total de mots, jours d'écriture, meilleure semaine (7 jours consécutifs alignés sur aujourd'hui).
+function sinceStartSummary(totalW) {
+  const stats = db.sessionStats || {}, active = db.activeDays || {}, first = earliestDayKey(stats, active);
+  if (!first) return null;
+  const d = new Date(first + 'T12:00:00'), fin = dateKey(new Date());
+  let days = 0;
+  for (let i = 0; i < 3650; i++) { const k = dateKey(d); if (isWritingDay(k, stats, active)) days++; if (k >= fin) break; d.setDate(d.getDate() + 1); }
+  const span = Math.max(7, Math.min(728, Math.round((new Date(fin + 'T12:00:00') - new Date(first + 'T12:00:00')) / 864e5) + 1));
+  const nW = Math.ceil(span / 7), best = Math.max(0, ...weeklyWordsSeries(nW, totalW));
+  return { first, totalW, days, best };
+}
+function longTermText(s) {
+  if (!s) return '';
+  const f = new Date(s.first + 'T12:00:00').toLocaleDateString('fr', { day: 'numeric', month: 'long', year: 'numeric' });
+  return 'Depuis le ' + f + ' : ' + s.totalW + ' ' + plur(s.totalW, 'mot', 'mots') + ' au total, ' + s.days + ' ' + plur(s.days, "jour d'écriture", "jours d'écriture") + ', meilleure semaine : ' + s.best + ' ' + plur(s.best, 'mot', 'mots') + '.';
+}
+function renderLongTerm(totalW) {
+  const sum = document.getElementById('long-summary'), list = document.getElementById('month-list');
+  const resume = sinceStartSummary(totalW);
+  if (sum) sum.textContent = longTermText(resume);
+  if (list) {
+    list.textContent = '';
+    monthlyStats(LONG_MONTHS, totalW).filter(r => r.words > 0 || r.days > 0).reverse().forEach(r => {
+      const li = document.createElement('li');
+      li.textContent = r.label + ' : ' + r.days + ' ' + plur(r.days, "jour d'écriture", "jours d'écriture") + ', ' + r.words + ' ' + plur(r.words, 'mot', 'mots');
+      list.appendChild(li);
+    });
+  }
+  const labels = weekLabels(LONG_WEEKS), counts = weeklyWordsSeries(LONG_WEEKS, totalW);
+  if (typeof setChartAlt === 'function') setChartAlt('longChart', 'Mots écrits par semaine sur les 12 dernières semaines', ['Semaine commençant le', 'Mots'], labels.map((l, i) => [l, counts[i]]));
+  if (typeof ensureLib !== 'function' || !document.getElementById('longChart')) return;
+  ensureLib('chart').then(ok => { if (!ok) return;
+    if (longChart) { longChart.data.labels = labels; longChart.data.datasets[0].data = counts; longChart.update(); return; }
+    const c = chartPalette()[0];
+    longChart = new Chart(document.getElementById('longChart').getContext('2d'), { type: 'bar', data: { labels, datasets: [{ label: 'Mots par semaine', data: counts, backgroundColor: withAlpha(c, .5), borderColor: c, borderWidth: 1 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
+  });
+}
+
 // Heure de la journée où le plus de mots ont été accumulés (toutes sessions
 // confondues depuis que cette statistique existe). Retourne null tant qu'il
 // n'y a pas encore assez de données (évite d'afficher "0h" par défaut).
@@ -411,11 +483,12 @@ function renderStats() {
     {v:totalW,l:'Mots total'},{v:netLabel,l:"Aujourd'hui, net"+(minToday>0?' ('+minToday+' min de saisie)':'')},{v:wpm||'—',l:'Mots/min (saisie effective)'},
     {v:sessionW,l:'Cette séance ('+elapsed+' min)'},{v:pct+'%',l:'Objectif'},{v:db.chapters.length,l:'Chapitres'},
     {v:streak+(streak>1?' jours':' jour'),l:'Série en cours'},{v:best+(best>1?' jours':' jour'),l:'Meilleure série'},
-    {v:writingDaysIn(30)+' / 30',l:"Jours d'écriture (30 derniers)"},{v:bestHourLabel,l:(slot && slot.recent) ? 'Créneau le plus productif (3 mois)' : 'Meilleur moment'}
+    {v:writingDaysIn(30)+' / 30',l:"Jours d'écriture (30 derniers)"},{v:writingDaysIn(90)+' / 90',l:"Jours d'écriture (90 derniers)"},{v:bestHourLabel,l:(slot && slot.recent) ? 'Créneau le plus productif (3 mois)' : 'Meilleur moment'}
   ].map(s=>`<div class="stat-card"><div class="stat-val">${s.v}</div><div class="stat-label">${s.l}</div></div>`).join('');
   const days=[],counts=dailyWordsSeries(7,totalW);
   for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toLocaleDateString('fr',{weekday:'short'}));}
   setChartAlt('sessionChart','Mots écrits par jour sur les 7 derniers jours',['Jour','Mots'],days.map((d,i)=>[d,counts[i]])); // AUD-05-008
+  renderLongTerm(totalW); // v9.100.0 (AUD-11-004)
   // v9.76.0 (AUD-07-004) : Chart.js est chargé à la demande.
   ensureLib('chart').then(ok=>{ if(!ok) return;
   if(sessionChart){sessionChart.data.labels=days;sessionChart.data.datasets[0].data=counts;sessionChart.update();}

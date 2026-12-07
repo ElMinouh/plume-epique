@@ -10,7 +10,7 @@ vérification après livraison, test réel sur copie locale après chaque push, 
 | 2 | 9.98.0 | 005, 007 | Meilleure série et jours d'écriture sur 30 (`computeBestStreak`, `writingDaysIn`, message de reprise neutre), unité d'objectif au choix (`db.goalUnit` mots / minutes / aucun, `db.dailyMinutes`) ; `lot-aud11-2-serie-objectif.test.js` | livré |
 | 3 | — | 003, 009 | Jalons factuels, bilan de séance | **annulé par le propriétaire le 19/11/2026** (voir `docs/RISQUES.md`) |
 | 4 | 9.99.0 | 008, 011 | Historique des 20 derniers sprints (appareil) et comparaison à durée égale, sprint de 5 min ; créneau productif sur 90 jours glissants (`db.hourlyDays`, champ dérivé) ; `lot-aud11-4-sprint-creneau.test.js` | livré |
-| 5 | — | 004, 016 | Vue mois/année, jours d'écriture sur 90 jours | à faire |
+| 5 | 9.100.0 | 004, 016 | Section « Sur la durée » (12 semaines en graphique, 12 mois en liste, résumé depuis le début, `weeklyWordsSeries`, `monthlyStats`, `sinceStartSummary`), carte « Jours d'écriture (90 derniers) » ; `lot-aud11-5-duree.test.js` | livré |
 | 6 | — | 006, 010 | Carte « Reprendre », pistes contextuelles | à faire |
 | 7 | — | 002 | Roman graphique : temps de saisie, objectif en pages, sprint | à faire |
 | 8 | — | 012, 013, 014 | Suggestions du Coach, rappel .ics, aide à l'envoi à un lecteur | à faire |
