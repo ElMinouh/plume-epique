@@ -55,7 +55,8 @@ describe('AUD-10-004 : la série compte les jours d\'écriture, pas seulement le
     const db = { chapters: [], sessionStats: { [cle(2)]: 100, [cle(1)]: 250, [cle(0)]: 400 } };
     expect(app(db).computeWritingStreak()).toBe(3);
   });
-  it('trackActiveTime enregistre les secondes du jour dans db.activeDays, et seulement pour un manuscrit texte', () => {
+  // v9.101.0 (AUD-11-002) : le livre illustré (db.pages) compte aussi ; seul un document sans chapitres ni pages est ignoré.
+  it('trackActiveTime enregistre les secondes du jour dans db.activeDays, pour un manuscrit texte ou un livre illustré', () => {
     const db = { chapters: [], sessionStats: {} };
     const c = app(db);
     vm.runInContext('trackActiveTime(1000); trackActiveTime(11000);', c);
@@ -63,7 +64,11 @@ describe('AUD-10-004 : la série compte les jours d\'écriture, pas seulement le
     const gn = { pages: [] };
     const c2 = app(gn);
     vm.runInContext('trackActiveTime(1000); trackActiveTime(11000);', c2);
-    expect(gn.activeDays).toBeUndefined();
+    expect(gn.activeDays[cle(0)]).toBe(10);
+    const autre = {};
+    const c3 = app(autre);
+    vm.runInContext('trackActiveTime(1000); trackActiveTime(11000);', c3);
+    expect(autre.activeDays).toBeUndefined();
   });
   it('la carte « Aujourd\'hui » affiche le net signé (une journée de coupes n\'est plus « 0 »)', () => {
     const s = read('js/stats.js');

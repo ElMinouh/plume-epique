@@ -123,6 +123,9 @@ function gnCountWords() {
 // productive comme un manuscrit texte.
 function gnUpdateDailyStats() {
   if (typeof getTodayKey !== 'function' || typeof trackHourlyActivity !== 'function') return;
+  // v9.101.0 (AUD-11-002) : une séance de dessin et de composition est un jour d'écriture (comme dans l'éditeur de texte) :
+  // temps d'activité entre deux enregistrements rapprochés (< 60 s), sans qu'aucun mot ne soit ajouté.
+  if (typeof trackActiveTime === 'function') trackActiveTime(Date.now());
   const today = getTodayKey();
   const totalW = gnCountWords();
   if (!db.sessionStats) db.sessionStats = {};
@@ -153,6 +156,7 @@ async function saveGraphicNovel(immediate) {
           entry.chapterCount = (db.pages || []).length;
           entry.wordCount = gnCountWords();
           entry.wordGoal = 0;
+          entry.pageGoal = db.pageGoal || 0; // v9.101.0 (AUD-11-002) : barre de progression en pages sur la carte
           // Vignette bibliothèque (Lot 6, audit #23) : uniquement la géométrie
           // des éléments de la page 1 (positions/tailles/types), jamais leur
           // contenu (texte) ni les images elles-mêmes — l'index de la
@@ -164,7 +168,7 @@ async function saveGraphicNovel(immediate) {
         });
       };
       const gnCover0 = (db.pages && db.pages[0]) || null;
-      const gnSig = (db.title || 'Sans titre') + '\u0000' + (gnCover0 ? JSON.stringify(gnCover0.elements.map(e => [e.type, e.x, e.y, e.w, e.h])) + (gnCover0.background || '') : '');
+      const gnSig = (db.title || 'Sans titre') + '\u0000' + (db.pageGoal || 0) + '\u0000' + (gnCover0 ? JSON.stringify(gnCover0.elements.map(e => [e.type, e.x, e.y, e.w, e.h])) + (gnCover0.background || '') : '');
       if (typeof docMetaDue !== 'function' || docMetaDue(gnId, gnSig, immediate === true)) await writeGnMeta();
       else deferDocMeta(gnId, writeGnMeta);
       // Annuler/Rétablir (Lot 4) : point d'accroche unique — n'importe quelle
@@ -417,6 +421,11 @@ function ensureGraphicNovelScreen() {
         </div>
         <div class="gn-side-label">Page</div>
         <div class="gn-pageprops" id="gn-pageprops"></div>
+        <div class="gn-side-label gn-mt">Objectif du livre</div>
+        <div class="gn-pageprops">
+          <label class="gn-color-lbl" for="gn-page-goal">Pages visées <input type="number" id="gn-page-goal" class="field u-w-90px" min="0" max="999" step="1" placeholder="0"></label>
+          <div class="gn-storage-info" id="gn-goal-info" aria-live="polite"></div>
+        </div>
         <div class="gn-side-label gn-mt">Gabarits</div>
         <div class="gn-gabarits" id="gn-gabarits"></div>
         <div class="gn-side-label gn-mt">Calques — page active</div>
@@ -460,6 +469,11 @@ function gnWireEvents() {
   // Délégation d'événements sur les listes reconstruites souvent (évite
   // d'empiler des écouteurs à chaque rendu — même principe que
   // wireAppEventListenersOnce dans router.js).
+  // v9.101.0 (AUD-11-002) : objectif du livre en pages (0 = aucun) ; même enregistrement que le reste du livre.
+  document.getElementById('gn-page-goal').addEventListener('input', e => {
+    db.pageGoal = Math.max(0, Math.min(999, parseInt(e.target.value, 10) || 0));
+    gnRenderGoal(); saveGraphicNovel();
+  });
   document.getElementById('gn-pages-list').addEventListener('click', e => {
     const dup = e.target.closest('.gn-pg-dup');
     if (dup) { e.stopPropagation(); gnDuplicatePage(Number(dup.dataset.idx)); return; }
@@ -632,6 +646,16 @@ function gnApplyMiniIconStyles(container) {
   });
 }
 
+// v9.101.0 (AUD-11-002) : progression en pages créées (les pages n'ont pas de statut « terminée »). Texte seul, sans éloge.
+function gnGoalText(pages, goal) {
+  if (!(goal > 0)) return "Aucun objectif (0 = pas d'objectif).";
+  return pages + ' / ' + goal + ' ' + plur(goal, 'page', 'pages') + ' · ' + Math.min(100, Math.round(pages / goal * 100)) + ' %';
+}
+function gnRenderGoal() {
+  const i = document.getElementById('gn-page-goal'), info = document.getElementById('gn-goal-info');
+  if (i && document.activeElement !== i) i.value = db.pageGoal || '';
+  if (info) info.textContent = gnGoalText((db.pages || []).length, db.pageGoal || 0);
+}
 function gnRenderPagesSidebar() {
   const box = document.getElementById('gn-pages-list');
   // Lot 5 (audit #16) : draggable="true" pour la réorganisation par glisser
@@ -668,6 +692,7 @@ function gnRenderPagesSidebar() {
     if (num) num.focus();
     if (cible && cible !== num) cible.focus();
   }
+  gnRenderGoal();
 }
 let _gnPendingPageFocus = null;
 // v9.60.0 (AUD-05-010) : Alt+↑ / Alt+↓ sur le numéro d'une page la déplace (comme Alt+↑/↓ pour les chapitres) — alternative

@@ -818,8 +818,11 @@ async function renderLibraryScreen() {
     </div>` + sorted.map(d => {
       const ck = coverKeyOf(d);
       const coverClass = ` cover-${ck}`;
-      const goal = d.wordGoal || 0;
-      const pct = goal > 0 ? Math.min(100, Math.round((d.wordCount||0) / goal * 100)) : 0;
+      // v9.101.0 (AUD-11-002) : un livre illustré a un objectif en PAGES (db.pageGoal), un texte en mots.
+      const goal = isGraphicDoc(d) ? (d.pageGoal || 0) : (d.wordGoal || 0);
+      const done = isGraphicDoc(d) ? (d.chapterCount || 0) : (d.wordCount || 0);
+      const unit = isGraphicDoc(d) ? 'pages' : 'mots';
+      const pct = goal > 0 ? Math.min(100, Math.round(done / goal * 100)) : 0;
       // v9.1.0 — Cartes compactées en 3 colonnes sur mobile (voir style.css) :
       // le texte complet "X chapitre(s) · Y mots" ne tient plus dans la
       // largeur restante, abrégé en "X ch · Y mots" en dessous de 480px.
@@ -843,7 +846,7 @@ async function renderLibraryScreen() {
       <div class="library-card-body">
         <p class="library-card-title">${DOMPurify.sanitize(d.title || 'Sans titre')}</p>
         <p class="library-card-meta">${metaText}</p>
-        ${goal>0 ? `<div class="library-progress" title="${d.wordCount||0} / ${goal} mots"><div class="library-progress-bar" data-pct="${pct}"></div></div><p class="library-progress-label">${d.wordCount||0} / ${goal} mots · ${pct}%</p>` : ''}
+        ${goal>0 ? `<div class="library-progress" title="${done} / ${goal} ${unit}"><div class="library-progress-bar" data-pct="${pct}"></div></div><p class="library-progress-label">${done} / ${goal} ${unit} · ${pct}%</p>` : ''}
         <p class="library-card-date">${formatRelativeDate(d.lastModified)}${gistSyncStamp(d.id, d) ? ' · '+icon('cloud')+' '+formatRelativeDate(gistSyncStamp(d.id, d)).replace('Modifié ','') : ''}</p>
       </div>
     </div>`;

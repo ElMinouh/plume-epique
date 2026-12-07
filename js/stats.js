@@ -91,7 +91,7 @@ function trackActiveTime(now) {
 // reformuler (total de mots en baisse) est un vrai jour d'écriture : la série ne doit plus dépendre du gain net.
 // Champ DÉRIVÉ (comme sessionStats) : exclu de l'arbitrage de synchro et de l'empreinte du Gist.
 function recordActiveSeconds(deltaMs) {
-  if (!db || !db.chapters) return;
+  if (!db || (!db.chapters && !db.pages)) return; // v9.101.0 (AUD-11-002) : le roman graphique (db.pages) compte aussi
   if (!db.activeDays) db.activeDays = {};
   const k = getTodayKey();
   db.activeDays[k] = Math.round(((db.activeDays[k] || 0) + deltaMs / 1000) * 10) / 10;

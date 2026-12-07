@@ -218,6 +218,22 @@ test.describe('Parcours navigateur', () => {
     expect(erreurs).toEqual([]);
   });
 
+  // AUD-11-002 : objectif du livre en pages ; la carte de bibliothèque affiche la progression en pages.
+  test('roman graphique : objectif en pages, texte d\'état et barre sur la carte de la bibliothèque', async ({ page }) => {
+    const erreurs = surveillerErreurs(page);
+    await ouvrirBibliotheque(page);
+    await creerProjet(page, 'Roman graphique');
+    await expect(page.locator('#graphicnovel-screen')).toBeVisible();
+    await expect(page.locator('#gn-goal-info')).toContainText('Aucun objectif');
+    await page.fill('#gn-page-goal', '4');
+    await expect(page.locator('#gn-goal-info')).toContainText('1 / 4 pages');
+    await page.click('#gn-page-add');
+    await expect(page.locator('#gn-goal-info')).toContainText('2 / 4 pages');
+    await page.click('#gn-back-btn');
+    await expect(page.locator('.library-progress-label')).toContainText('/ 4 pages');
+    expect(erreurs).toEqual([]);
+  });
+
   // AUD-09-003 : Ctrl+F sur un roman graphique lisait db.chapters (inexistant pour ce type) et levait une exception.
   test('roman graphique : Ctrl+F ouvre la recherche et saisir un mot ne provoque aucune erreur', async ({ page }) => {
     const erreurs = surveillerErreurs(page);

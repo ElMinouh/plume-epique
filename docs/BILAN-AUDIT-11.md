@@ -12,5 +12,5 @@ vérification après livraison, test réel sur copie locale après chaque push, 
 | 4 | 9.99.0 | 008, 011 | Historique des 20 derniers sprints (appareil) et comparaison à durée égale, sprint de 5 min ; créneau productif sur 90 jours glissants (`db.hourlyDays`, champ dérivé) ; `lot-aud11-4-sprint-creneau.test.js` | livré |
 | 5 | 9.100.0 | 004, 016 | Section « Sur la durée » (12 semaines en graphique, 12 mois en liste, résumé depuis le début, `weeklyWordsSeries`, `monthlyStats`, `sinceStartSummary`), carte « Jours d'écriture (90 derniers) » ; `lot-aud11-5-duree.test.js` | livré |
 | 6 | — | 006, 010 | Carte « Reprendre », pistes contextuelles | **annulé par le propriétaire le 07/12/2026** (voir `docs/RISQUES.md`) |
-| 7 | — | 002 | Roman graphique : temps de saisie, objectif en pages, sprint | à faire |
+| 7 | 9.101.0 | 002 | Roman graphique : `trackActiveTime` dans `gnUpdateDailyStats` (jour d'écriture sans mot), objectif en pages `db.pageGoal` (champ « Pages visées », `gnGoalText`), carte de bibliothèque en pages (`entry.pageGoal`) ; sprint et barre du jour hors périmètre ; `lot-aud11-7-roman-graphique.test.js` + 1 parcours navigateur | livré |
 | 8 | — | 012, 013, 014 | Suggestions du Coach, rappel .ics, aide à l'envoi à un lecteur | à faire |
