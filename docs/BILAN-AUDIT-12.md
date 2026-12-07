@@ -6,7 +6,7 @@ Audit du 07/12/2026 sur la v9.104.0 : 32 décisions (DEC-001 à DEC-032), score 
 |---|---|---|---|
 | DEC-002 | Stockage persistant et mise en garde sans synchronisation | — | **refusé par le propriétaire le 07/12/2026** (voir `docs/RISQUES.md`) |
 | DEC-006 | Bulle « Configuration initiale » : défaut reproduit (ordinateur : bulle par-dessus les menus Compte et Aide déroulés ; téléphone : bulle flottante sur l'en-tête, visant un bouton caché). Menu ouvert = bulle retirée ; repli sur le bouton ⋯, bulle en bas ; 2 parcours navigateur | 10.0.0 | livré |
-| DEC-003 | Écart constaté : dernière sauvegarde de la base le 16/10/2026 (objectif de 7 jours dépassé) ; sauvegarde chiffrée refaite le 07/12/2026 ; moniteur UptimeRobot, copie de la phrase secrète et rappel hebdomadaire déclarés faits par le propriétaire le 07/12/2026 | doc | livré, actions du propriétaire faites |
+| DEC-003 | Écart constaté : dernière sauvegarde de la base le 16/10/2026 (objectif de 7 jours dépassé) ; sauvegarde chiffrée refaite le 07/12/2026 ; rappel hebdomadaire à la charge du propriétaire ; moniteur externe et copie de la phrase secrète à confirmer par lui | doc | livré (actions du propriétaire ouvertes) |
 | DEC-004 | Section « Cap » dans `docs/PRODUIT.md` : option A (outil familial durable, déclencheurs de réouverture) | doc | livré |
 | Autres (DEC-001, 005 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
 
