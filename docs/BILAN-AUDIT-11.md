@@ -13,4 +13,6 @@ vérification après livraison, test réel sur copie locale après chaque push, 
 | 5 | 9.100.0 | 004, 016 | Section « Sur la durée » (12 semaines en graphique, 12 mois en liste, résumé depuis le début, `weeklyWordsSeries`, `monthlyStats`, `sinceStartSummary`), carte « Jours d'écriture (90 derniers) » ; `lot-aud11-5-duree.test.js` | livré |
 | 6 | — | 006, 010 | Carte « Reprendre », pistes contextuelles | **annulé par le propriétaire le 07/12/2026** (voir `docs/RISQUES.md`) |
 | 7 | 9.101.0 | 002 | Roman graphique : `trackActiveTime` dans `gnUpdateDailyStats` (jour d'écriture sans mot), objectif en pages `db.pageGoal` (champ « Pages visées », `gnGoalText`), carte de bibliothèque en pages (`entry.pageGoal`) ; sprint et barre du jour hors périmètre ; `lot-aud11-7-roman-graphique.test.js` + 1 parcours navigateur | livré |
-| 8 | — | 012, 013, 014 | Suggestions du Coach, rappel .ics, aide à l'envoi à un lecteur | à faire |
+| 8 | — | 012, 013, 014 | Suggestions du Coach, rappel .ics, aide à l'envoi à un lecteur | **annulé par le propriétaire le 07/12/2026** (voir `docs/RISQUES.md`) |
+
+**Clôture le 07/12/2026 en v9.101.0** : 17 constats, 10 traités (001, 002, 004, 005, 007, 008, 011, 015, 016, 017), 7 refusés avec les lots 3, 6 et 8 annulés (003, 009, 006, 010, 012, 013, 014 ; voir `docs/RISQUES.md`). Aucun code applicatif ne reste à livrer pour AUD-11.
