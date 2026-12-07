@@ -6,7 +6,7 @@ Audit du 07/12/2026 sur la v9.104.0 : 32 décisions (DEC-001 à DEC-032), score 
 |---|---|---|---|
 | DEC-002 | Stockage persistant et mise en garde sans synchronisation | — | **refusé par le propriétaire le 07/12/2026** (voir `docs/RISQUES.md`) |
 | DEC-006 | Bulle « Configuration initiale » : défaut reproduit (ordinateur : bulle par-dessus les menus Compte et Aide déroulés ; téléphone : bulle flottante sur l'en-tête, visant un bouton caché). Menu ouvert = bulle retirée ; repli sur le bouton ⋯, bulle en bas ; 2 parcours navigateur | 10.0.0 | livré |
-| DEC-003 | Écart constaté : dernière sauvegarde de la base le 16/10/2026 (objectif de 7 jours dépassé) ; sauvegarde chiffrée refaite le 07/12/2026 ; sauvegarde hebdomadaire automatisée par une tâche planifiée Windows (essai réussi) ; moniteur UptimeRobot créé et « Up » le 07/12/2026 et copie de la phrase secrète (à faire par lui) restent ouverts | doc | partiel |
+| DEC-003 | Écart constaté : dernière sauvegarde de la base le 16/10/2026 (objectif de 7 jours dépassé) ; sauvegarde chiffrée refaite le 07/12/2026 ; sauvegarde hebdomadaire automatisée par une tâche planifiée Windows (essai réussi) ; moniteur UptimeRobot créé et « Up » le 07/12/2026, et copie de la phrase secrète dans NordPass (déclarée par le propriétaire) | doc | livré, actions faites |
 | DEC-004 | Section « Cap » dans `docs/PRODUIT.md` : option A (outil familial durable, déclencheurs de réouverture) | doc | livré |
 | Autres (DEC-001, 005 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
 
