@@ -277,7 +277,7 @@ describe('006 — état « hors ligne » dans Système (pwa.js)', () => {
     expect(await c.ctx.retryPrecacheIfNeeded()).toBe(false);
   });
   it('l\'état est affiché à l\'ouverture du panneau Système', () => {
-    expect(read('js/library.js')).toMatch(/renderOfflineStatus\(\)/);
+    expect(read('js/library.js') + read('js/lib-systeme.js')).toMatch(/renderOfflineStatus\(\)/);
     expect(read('index.html')).toContain('id="lib-offline-status"');
   });
 });

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const html = read('index.html');
-const lib = read('js/library.js');
+const lib = read('js/library.js') + read('js/lib-systeme.js');
 
 describe('AUD-03-014 — export depuis l\'éditeur', () => {
   const src = read('js/export-format-utils.js');

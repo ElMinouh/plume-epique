@@ -236,6 +236,23 @@ test.describe('Parcours navigateur', () => {
     expect(erreurs).toEqual([]);
   });
 
+  // AUD-12 DEC-005 : le panneau Système (js/lib-systeme.js) est chargé à la demande, au premier usage.
+  test('bibliothèque : le panneau Système se charge à la demande, ses onglets fonctionnent', async ({ page }) => {
+    const erreurs = surveillerErreurs(page);
+    await ouvrirBibliotheque(page);
+    expect(await page.evaluate(() => typeof globalThis.LIB_SYS)).toBe('undefined');
+    await page.click('#library-system-btn');
+    await expect(page.locator('#library-system-overlay')).toBeVisible();
+    expect(await page.evaluate(() => typeof globalThis.LIB_SYS)).toBe('object');
+    await page.click('#lib-systab-sync');
+    await expect(page.locator('#lib-systab-sync')).toHaveAttribute('aria-selected', 'true');
+    await page.click('#lib-systab-github');
+    await expect(page.locator('#lib-systab-github')).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#library-system-overlay')).toBeHidden();
+    expect(erreurs).toEqual([]);
+  });
+
   // AUD-11-002 : objectif du livre en pages ; la carte de bibliothèque affiche la progression en pages.
   test('roman graphique : objectif en pages, texte d\'état et barre sur la carte de la bibliothèque', async ({ page }) => {
     const erreurs = surveillerErreurs(page);

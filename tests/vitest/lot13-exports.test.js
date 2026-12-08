@@ -142,6 +142,6 @@ describe('Messages et roman graphique (AUD-02-016 / 017)', () => {
     expect(read('js/export-format-utils.js')).toContain("filter(d => !isGraphicDoc(d))");
   });
   it('l\'export de la fenêtre Système refuse proprement un roman graphique', () => {
-    expect(read('js/library.js')).toMatch(/isGraphicDoc\(mData\) \|\| !Array\.isArray\(mData\.chapters\)/);
+    expect(read('js/library.js') + read('js/lib-systeme.js')).toMatch(/isGraphicDoc\(mData\) \|\| !Array\.isArray\(mData\.chapters\)/);
   });
 });

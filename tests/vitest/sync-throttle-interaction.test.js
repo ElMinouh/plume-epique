@@ -56,7 +56,7 @@ function makeDevice(serverFetch) {
   ctx.DOMPurify = { sanitize: x => x };
 
   const load = f => vm.runInContext(fs.readFileSync(path.join(JS_DIR, f), 'utf8'), ctx, { filename: f });
-  load('schema.js'); load('crypto.js'); load('router.js'); load('library.js');
+  load('schema.js'); load('crypto.js'); load('router.js'); load('library.js'); load('lib-systeme.js');
   ctx.onload = null;
 
   ctx.setSyncKey(SYNC_KEY);

@@ -92,7 +92,7 @@ describe('AUD-04-013 — système de boutons', () => {
     expect(tags.filter(t => /u-bg-h[0-9a-f]{6}|u-bg-v-danger/.test(t))).toEqual([]);
   });
   it('au plus une couleur « action principale » par groupe de variantes : suppressions et restaurations ne partagent pas la teinte', () => {
-    expect(js['library.js']).toMatch(/btn-danger btn-sm" data-conflict-delete=/);
+    expect(js['lib-systeme.js']).toMatch(/btn-danger btn-sm" data-conflict-delete=/);
     expect(js['notifications.js']).toContain("classList.toggle('btn-danger', !!danger)");
     expect(html).toMatch(/btn-danger btn-sm" id="history-restore-btn"/);
   });

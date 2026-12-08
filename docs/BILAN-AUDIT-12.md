@@ -10,7 +10,7 @@ Audit du 07/12/2026 sur la v9.104.0 : 32 décisions (DEC-001 à DEC-032), score 
 | DEC-004 | Section « Cap » dans `docs/PRODUIT.md` : option A (outil familial durable, déclencheurs de réouverture) | doc | livré |
 | DEC-007, DEC-017 | Revue trimestrielle unique ; kit de continuité | — | **refusés par le propriétaire le 08/12/2026** (voir `docs/RISQUES.md`) |
 | DEC-001, 008, 009, 010, 011, 014, 016, 026 | Validation humaine, réexamen sécurité, indicateurs, budget manuscrit, e2e multi-navigateurs, mesure d'usage, mobile bas de gamme, relecture crypto | — | **refusés par le propriétaire le 08/12/2026** (voir `docs/RISQUES.md`) |
-| DEC-005 | Découper les trois gros fichiers | v10.1.0 (lot 1 sur 3) | **en cours** : exports du roman graphique extraits dans `js/gn-export.js` (module ESM à la demande), `graphicnovel.js` 141 Ko → 115 Ko ; restent `library.js` et `router.js`, puis nouvelle réduction de `graphicnovel.js` (cible < 100 Ko) |
+| DEC-005 | Découper les trois gros fichiers | v10.1.0 et v10.2.0 (lots 1 et 2) | **en cours** : exports du roman graphique dans `js/gn-export.js` (`graphicnovel.js` 141 → 115 Ko) ; panneau Système et interface des conflits dans `js/lib-systeme.js` (`library.js` 124 → 111 Ko). La grille et l'étagère de `library.js` ne sont pas extraites : elles servent dès l'ouverture de la bibliothèque. Restent `router.js` (131 Ko, dont la synchronisation) et la cible < 100 Ko pour les trois |
 | Autres (DEC-012, 013, 015, 018 à 025, 027 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
 
 Note de version : 10.0.0 est un choix du propriétaire (07/12/2026) ; aucune rupture de format de données.

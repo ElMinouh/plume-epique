@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 // Les fichiers chargés comme scripts classiques partagent UNE portée globale (odf-loader.js est un module ES : hors sujet).
-const SCRIPTS = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js') && f !== 'odf-loader.js');
+const SCRIPTS = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js') && !['odf-loader.js', 'gn-export.js', 'lib-systeme.js'].includes(f)); // modules ESM : portée propre
 
 describe('AUD-09-011 : aucune déclaration globale en double entre fichiers', () => {
   it('une même fonction ou constante de premier niveau n\'est déclarée que dans un seul fichier', () => {

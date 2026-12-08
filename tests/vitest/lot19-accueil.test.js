@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 describe('AUD-03-001 — configuration initiale facultative et fermable', () => {
-  const lib = read('js/library.js');
+  const lib = read('js/library.js') + read('js/lib-systeme.js');
   it('le ✕ du panneau Système n\'est plus jamais masqué', () => {
     expect(lib).not.toMatch(/library-system-close-btn'\)\.style\.display = 'none'/);
   });
@@ -55,7 +55,7 @@ describe('AUD-03-010 — pastille de synchro vide', () => {
   it('le badge utilise l\'attribut hidden, avec une règle [hidden] plus forte que la règle par id', () => {
     expect(read('index.html')).toMatch(/<button hidden id="library-sync-status-badge"/);
     expect(read('css/style.css')).toContain('[hidden]{display:none!important;}');
-    const lib = read('js/library.js');
+    const lib = read('js/library.js') + read('js/lib-systeme.js');
     expect(lib).toContain('badge.hidden = true');
     expect(lib).not.toMatch(/badge\.classList\.(add|remove)\('u-d-none'\)/);
   });
