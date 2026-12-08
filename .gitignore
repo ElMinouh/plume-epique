@@ -11,6 +11,9 @@ backups-kv/
 .wrangler-test/
 worker/.wrangler/
 
+# Dépendances de développement (npm install) : jamais versionnées.
+node_modules/
+
 # Sorties des parcours navigateur (Playwright).
 test-results/
 playwright-report/

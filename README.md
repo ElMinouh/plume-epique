@@ -171,6 +171,10 @@ tout HTML inséré est assaini (DOMPurify) ou échappé (`escapeHtml`). Worker d
 Limites connues et choix assumés (question secrète conservée, clé de synchronisation commune à tous les profils d'un
 foyer, etc.) : `docs/DECISIONS.md`.
 
+## Licence
+
+Tous droits réservés (décision du 08/12/2026, AUD-12 DEC-021) : le code est consultable mais n'est pas placé sous licence libre ; toute réutilisation exige l'accord du propriétaire. Les bibliothèques tierces de `vendor/` restent sous leurs propres licences (voir `vendor/LISEZMOI.md`). `package.json` porte `"license": "UNLICENSED"`.
+
 ## Limites connues
 
 - **Budgets de performance** (v9.79.0, AUD-07-019) : `npm test` (donc la CI) échoue si le premier chargement dépasse 1 330 Ko décodés / 340 Ko Brotli, si un manuscrit de 150 000 mots avec historique dépasse 15 Mio chiffrés, si une écriture de synchronisation fait plus de 12 requêtes D1 ou dépend du volume stocké, ou si la chaîne de sauvegarde dépasse 400 ms ; le tableau des budgets et la façon de les relever sont dans `docs/DECISIONS.md`.

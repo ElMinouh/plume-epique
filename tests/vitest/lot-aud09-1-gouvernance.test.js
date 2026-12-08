@@ -67,4 +67,9 @@ describe('AUD-09-007 / 016 : documents de cadrage', () => {
     expect(p).toMatch(/rouvert/);
     expect(p).toMatch(/plusieurs foyers sur un même serveur/);
   });
+  it('AUD-12 DEC-021 : node_modules ignoré, licence « tous droits réservés » dite partout', () => {
+    expect(read('.gitignore')).toMatch(/^node_modules\/$/m);
+    expect(JSON.parse(read('package.json')).license).toBe('UNLICENSED');
+    expect(read('README.md')).toContain('Tous droits réservés');
+  });
 });

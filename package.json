@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Plume Épique — suite de tests automatisés (migration vers Vitest)",
   "type": "module",
+  "license": "UNLICENSED",
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
