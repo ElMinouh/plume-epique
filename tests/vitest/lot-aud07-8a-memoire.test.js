@@ -57,7 +57,7 @@ describe('013 — cache d\'URL d\'images borné (images.js)', () => {
 });
 
 describe('013 — exports en parties (graphicnovel.js)', () => {
-  const src = read('graphicnovel.js');
+  const src = read('gn-export.js');
   const bloc = src.slice(src.indexOf('const GN_PDF_PART_BUDGET_BYTES'), src.indexOf('function gnFreeCanvas'));
   const ctx = vm.createContext({ Math });
   vm.runInContext(bloc + '\nfunction gnFreeCanvas(c) { if (c) { c.width = 0; c.height = 0; } }', ctx);

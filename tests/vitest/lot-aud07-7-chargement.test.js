@@ -94,7 +94,7 @@ describe('004 — cohérence des six librairies (VENDOR_LIBS, sw.js, package.jso
   it('chaque point d\'usage attend le chargement (exports, import DOCX, graphe, graphiques, PDF de récupération)', () => {
     const attendu = {
       'js/export-format-utils.js': ["ensureLib('jszip')", "ensureLib('jspdf')", "ensureLib('mammoth')"],
-      'js/graphicnovel.js': ["ensureLib('html2canvas')", "ensureLib('jspdf')", "ensureLib('jszip')"],
+      'js/gn-export.js': ["ensureLib('html2canvas')", "ensureLib('jspdf')", "ensureLib('jszip')"],
       'js/profiles.js': ["ensureLib('jspdf')"],
       'js/relations.js': ["ensureLib('d3')"],
       'js/stats.js': ["ensureLib('chart')"],

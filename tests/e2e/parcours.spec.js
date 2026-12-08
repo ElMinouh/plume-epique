@@ -218,6 +218,24 @@ test.describe('Parcours navigateur', () => {
     expect(erreurs).toEqual([]);
   });
 
+  // AUD-12 DEC-005 : le code des exports est chargé à la demande (js/gn-export.js), au premier clic.
+  test('roman graphique : les fenêtres d\'export se chargent à la demande, sans erreur', async ({ page }) => {
+    const erreurs = surveillerErreurs(page);
+    await ouvrirBibliotheque(page);
+    await creerProjet(page, 'Roman graphique');
+    await expect(page.locator('#graphicnovel-screen')).toBeVisible();
+    expect(await page.evaluate(() => typeof window.GN_EXPORT)).toBe('undefined');
+    await page.click('#gn-export-menu-btn');
+    await page.click('#gn-export-book-btn');
+    await expect(page.locator('#gn-export-book-overlay')).toBeVisible();
+    expect(await page.evaluate(() => typeof window.GN_EXPORT)).toBe('object');
+    await page.keyboard.press('Escape');
+    await page.click('#gn-export-menu-btn');
+    await page.click('#gn-export-btn');
+    await expect(page.locator('#gn-export-opts-overlay')).toBeVisible();
+    expect(erreurs).toEqual([]);
+  });
+
   // AUD-11-002 : objectif du livre en pages ; la carte de bibliothèque affiche la progression en pages.
   test('roman graphique : objectif en pages, texte d\'état et barre sur la carte de la bibliothèque', async ({ page }) => {
     const erreurs = surveillerErreurs(page);

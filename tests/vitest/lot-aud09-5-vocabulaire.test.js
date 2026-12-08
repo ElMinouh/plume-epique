@@ -55,7 +55,7 @@ describe('AUD-09-012 : les erreurs passent par des messages lisibles', () => {
     expect(fautifs).toEqual([]);
   });
   it('lecture de fichier, exports du roman graphique, correction grammaticale : voix commune', () => {
-    const ex = read('js/export-format-utils.js'), gn = read('js/graphicnovel.js');
+    const ex = read('js/export-format-utils.js'), gn = read('js/graphicnovel.js') + read('js/gn-export.js');
     expect(ex).toContain("toastError('La lecture du fichier', err)");
     expect(ex).toContain("toastError('La lecture du fichier', reader.error)");
     for (const f of ['PDF', 'ZIP', 'DOCX', 'EPUB', 'ODT']) expect(gn).toContain(`toastError("L'export ${f}", e)`);

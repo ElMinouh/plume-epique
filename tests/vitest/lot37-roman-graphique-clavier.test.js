@@ -37,7 +37,8 @@ describe('AUD-05-011 — texte alternatif des images', () => {
     expect(gn).toMatch(/imgEl\.alt = el\.alt \|\| ''/);
   });
   it('gnPageAltText décrit une page exportée : numéro + alts des images + texte des bulles', () => {
-    const src = gn.slice(gn.indexOf('function gnPageAltText'), gn.indexOf('async function gnExportBookEpub'));
+    const gx = read('js/gn-export.js');
+    const src = gx.slice(gx.indexOf('function gnPageAltText'), gx.indexOf('async function gnExportBookEpub'));
     const f = vm.runInNewContext(src + '; gnPageAltText');
     expect(f({ elements: [] }, 3)).toBe('Page 3');
     expect(f({ elements: [{ type: 'image', alt: 'Un chat sur un toit' }, { type: 'text', content: ' Miaou ' }, { type: 'image' }] }, 1))
@@ -45,7 +46,7 @@ describe('AUD-05-011 — texte alternatif des images', () => {
     expect(f({ elements: [{ type: 'text', content: 'x'.repeat(2000) }] }, 2).length).toBe(1000);
   });
   it('l\'EPUB utilise cette description, échappée', () => {
-    expect(gn).toMatch(/alt="\$\{escapeXml\(gnPageAltText\(db\.pages\[i\], num\)\)\}"/);
+    expect(read('js/gn-export.js')).toMatch(/alt="\$\{escapeXml\(gnPageAltText\(db\.pages\[i\], num\)\)\}"/);
   });
 });
 

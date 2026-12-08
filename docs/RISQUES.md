@@ -26,6 +26,14 @@ Les dates de réexamen sont proposées (trois mois) et valent tant que le propri
 | Stockage persistant du navigateur non demandé (`navigator.storage.persist()`), pas de mise en garde pour les profils sans synchronisation (AUD-12 / DEC-002) | Refusé | 07/12/2026 | Le propriétaire n'en veut pas ; la synchronisation, la sauvegarde GitHub et les exports restent les filets | 07/03/2027 |
 | Pas de revue trimestrielle unique (risques, restauration, dépendances, quotas) ni de calendrier commun (AUD-12 DEC-007) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas ; les échéances existantes restent séparées (réexamens des risques, exercice de restauration trimestriel, tâche hebdomadaire de sauvegarde) | 08/03/2027 |
 | Pas de kit de continuité pour les proches si le propriétaire est indisponible (AUD-12 DEC-017) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas ; les exports ouverts (DOCX, EPUB, JSON) restent le seul filet | 08/03/2027 |
+| Pas de validation par de vraies personnes sur appareils réels, dont un lecteur d'écran (AUD-12 DEC-001) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
+| Pas de réexamen daté des risques de sécurité cumulés (18/01/2027) (AUD-12 DEC-008) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
+| Pas de spécification unique des indicateurs d'écriture (AUD-12 DEC-009) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
+| Pas de budget de taille du manuscrit pour les nouveaux champs d'écriture (AUD-12 DEC-010) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
+| Parcours navigateur limités à Chromium (pas de WebKit, Firefox, ni format téléphone élargi) (AUD-12 DEC-011) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
+| Pas de mesure d'usage locale ni de décision sur la périphérie (AUD-12 DEC-014) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
+| Pas de mesure de performances ni de mémoire sur téléphone d'entrée de gamme (AUD-12 DEC-016) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
+| Pas de relecture humaine de la cryptographie ni du Worker de synchronisation (AUD-12 DEC-026) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
 | Une seule personne maintient le produit | Assumé | 18/10/2026 | Projet personnel | Sans objet ; limiter la surface fonctionnelle (AUD-09-010) |
 
 Effet cumulé à garder en tête : la clé de synchro est exposée, la clé de données peut rester en clair en session, la question
