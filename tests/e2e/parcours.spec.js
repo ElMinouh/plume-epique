@@ -218,6 +218,25 @@ test.describe('Parcours navigateur', () => {
     expect(erreurs).toEqual([]);
   });
 
+  // AUD-12 DEC-019 : curseur « Tension » de 24 px au moins (WCAG 2.5.8) ; barre d'outils sur 2 rangées au plus, volet ouvert, à 900 px.
+  test('éditeur : curseur Tension de 24 px et barre d\'outils sur deux rangées au plus volet ouvert', async ({ page }) => {
+    const erreurs = surveillerErreurs(page);
+    await page.setViewportSize({ width: 900, height: 900 });
+    await ouvrirBibliotheque(page);
+    await creerProjet(page, 'Texte seul');
+    await expect(page.locator('#tension-slider')).toBeVisible();
+    const h = await page.locator('#tension-slider').evaluate(e => e.getBoundingClientRect().height);
+    expect(h).toBeGreaterThanOrEqual(24);
+    await page.evaluate(() => { const b = document.querySelector('.tab-btn'); toggleTab(b.getAttribute('aria-controls') || b.dataset.tab, b, true); });
+    await page.waitForTimeout(400);
+    const rangees = await page.evaluate(() => {
+      const tb = document.querySelector('[role=toolbar]');
+      return new Set([...tb.children].filter(b => b.offsetParent && b.getBoundingClientRect().height > 0).map(b => Math.round(b.getBoundingClientRect().top / 6))).size;
+    });
+    expect(rangees).toBeLessThanOrEqual(2);
+    expect(erreurs).toEqual([]);
+  });
+
   // AUD-12 DEC-005 : le code des exports est chargé à la demande (js/gn-export.js), au premier clic.
   test('roman graphique : les fenêtres d\'export se chargent à la demande, sans erreur', async ({ page }) => {
     const erreurs = surveillerErreurs(page);

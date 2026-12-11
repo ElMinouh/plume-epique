@@ -2054,7 +2054,16 @@ html[data-spacing="large"] #writer,html[data-spacing="large"] #focus-writer,html
   #editor-wrapper > .toolbar{gap:4px;}
   #lex-tools-toggle-btn .icon-caret{display:none;}
   body:has(main.has-panel) #mode-bar .mb-label{display:none;}
+  /* v10.3.0 (AUD-12 DEC-019, AUD-03-031) : mesuré à 900 px volet ouvert, la barre passait sur 4 rangées (éditeur de
+     238 px). Volet ouvert, les boutons de la barre passent en icône seule (le nom reste dans title et aria-label). */
+  body:has(main.has-panel) #editor-wrapper > .toolbar .tb-label{display:none;}
 }
+/* Écrans moyens : colonne des chapitres et volet plus étroits quand le volet est ouvert, pour laisser au texte au moins 400 px. */
+@media (min-width:769px) and (max-width:1100px){
+  main.has-panel{grid-template-columns:190px minmax(0,1fr) var(--panel-w,clamp(280px,30vw,340px));}
+}
+/* v10.3.0 (AUD-12 DEC-019, AUD-03-005) : cible de 24 px minimum (WCAG 2.2, critère 2.5.8) ; le curseur natif faisait 16 px. */
+#tension-slider{height:24px;margin:0;}
 
 /* v9.82.0 (AUD-08-021) */
 .tab-label-short{display:none;}
