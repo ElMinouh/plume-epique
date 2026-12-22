@@ -44,9 +44,7 @@ async function creerProjet(page, libelle) {
   await page.click(`text=${libelle}`);
 }
 
-// Désélectionner puis cliquer le bloc : la frappe juste après l'ajout est perdue (défaut connu, voir docs/BILAN-AUDIT-12.md).
 async function saisirDernierBloc(page, texte) {
-  await page.locator('#gn-canvas').click({ position: { x: 5, y: 5 } });
   await page.locator('#gn-canvas [contenteditable="true"]').last().click();
   await page.keyboard.type(texte);
 }
@@ -426,6 +424,29 @@ test.describe('Parcours navigateur', () => {
     expect(await page.evaluate(() => JSON.stringify(db.pages))).toBe(avant);
     await stabiliser(page);
     expect(await nbInert(page)).toBe(0);
+    expect(erreurs).toEqual([]);
+  });
+
+  // Perte de texte trouvée au lot 2 de DEC-020 : les poignées du bloc sélectionné faisaient croire à un débordement,
+  // l'étiquette « texte tronqué » apparaissait sur un bloc vide, le curseur s'y plaçait et la frappe était perdue.
+  test('roman graphique : le texte tapé juste après l\'ajout d\'un bloc est enregistré, et « texte tronqué » ne signale qu\'un vrai débordement', async ({ page }) => {
+    const erreurs = surveillerErreurs(page);
+    await ouvrirBibliotheque(page);
+    await creerProjet(page, 'Roman graphique');
+    await page.click('#gn-add-text-btn');
+    const bloc = page.locator('#gn-canvas [contenteditable="true"].gn-zone').last();
+    const alerte = bloc.locator('.gn-overflow-warn');
+    await expect(bloc).toBeVisible();
+    await expect(alerte).toHaveCount(0);
+    await saisirDernierBloc(page, 'Bonjour');
+    const dernier = () => page.evaluate(() => db.pages[0].elements[db.pages[0].elements.length - 1].content);
+    expect(await dernier()).toBe('Bonjour');
+    await expect(alerte).toHaveCount(0);
+    await page.keyboard.type(' et une phrase bien trop longue pour tenir dans ce petit cadre'.repeat(4));
+    await expect(alerte).toHaveCount(1);
+    await page.keyboard.type(' FIN');
+    expect((await dernier()).endsWith(' FIN')).toBe(true);
+    expect(await dernier()).not.toContain('tronqué');
     expect(erreurs).toEqual([]);
   });
 

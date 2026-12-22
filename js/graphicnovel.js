@@ -847,6 +847,8 @@ async function gnRenderCanvas(exportMode, cible, pageCible) {
             gnCheckTextOverflow(zone);
           });
           zone.addEventListener('pointerdown', e => e.stopPropagation());
+          zone.addEventListener('click', () => gnKeepCaretInZone(zone));
+          zone.addEventListener('keydown', () => gnKeepCaretInZone(zone));
         }
       }
     }
@@ -864,6 +866,7 @@ async function gnRenderCanvas(exportMode, cible, pageCible) {
         if (gnIsDesktop()) ['nw','ne','sw','se'].forEach(pos => {
           const h = document.createElement('div');
           h.className = 'gn-handle gn-handle-' + pos;
+          h.contentEditable = 'false'; // v10.5.1 : sinon le curseur d'un bloc vide s'y loge et la frappe est perdue
           gnMakeResizable(h, zone, el, pos);
           zone.appendChild(h);
         });
@@ -880,7 +883,7 @@ async function gnRenderCanvas(exportMode, cible, pageCible) {
           gnMakeMovableViaHandle(mh, zone, el);
           zone.appendChild(mh);
         }
-        const mt = document.createElement('div'); mt.className = 'gn-mini-toolbar';
+        const mt = document.createElement('div'); mt.className = 'gn-mini-toolbar'; mt.contentEditable = 'false';
         mt.innerHTML = (el.type==='image' && el.imageId ? `<button data-act="recadrer" title="Recadrer (déplacer l'image dans le cadre)" class="${_gnPanMode ? 'gn-active' : ''}">${icon('move')}</button>` : '') +
           (el.type==='image' ? '<button data-act="change" title="Changer l\'image">'+icon('replace')+'</button>' : '') +
           (el.type==='image' && el.imageId ? '<button data-act="reset" title="Réinitialiser le cadrage">'+icon('rotate-ccw')+'</button>' : '') +
@@ -935,13 +938,31 @@ async function gnRenderCanvas(exportMode, cible, pageCible) {
 function gnCheckTextOverflow(zone) {
   const existing = zone.querySelector('.gn-overflow-warn');
   if (existing) existing.remove();
-  if (zone.scrollHeight - 1 <= zone.clientHeight) return;
+  // v10.5.1 — seul le TEXTE compte : les poignées du bloc sélectionné dépassent le cadre et créaient une fausse alerte sur un
+  // bloc vide ; le curseur s'y plaçait et la frappe était perdue.
+  const poignees = zone.querySelectorAll('.gn-handle, .gn-move-handle, .gn-mini-toolbar');
+  poignees.forEach(n => { n.style.display = 'none'; });
+  const deborde = zone.scrollHeight - 1 > zone.clientHeight;
+  poignees.forEach(n => { n.style.display = ''; });
+  if (!deborde) return;
   const badge = document.createElement('span');
   badge.className = 'gn-overflow-warn';
   badge.contentEditable = 'false';
   badge.title = 'Texte tronqué : dépasse le cadre, sera coupé à l\'impression';
   badge.textContent = 'texte tronqué';
   zone.appendChild(badge);
+}
+// v10.5.1 — bloc vide : le navigateur donne le focus au bloc mais peut laisser le curseur dehors (liseré de sécurité,
+// poignée) ; la frappe était alors perdue. On le ramène à la fin du texte.
+function gnKeepCaretInZone(zone) {
+  const sel = window.getSelection(), n = sel.anchorNode, el = n && (n.nodeType === 3 ? n.parentElement : n);
+  const hors = el && el.closest('[contenteditable="false"]');
+  if (el && zone.contains(el) && (!hors || !zone.contains(hors))) return;
+  const texte = Array.from(zone.childNodes).filter(c => c.nodeType === 3).pop();
+  const range = document.createRange();
+  if (texte) range.setStart(texte, texte.length); else range.setStart(zone, 0);
+  range.collapse(true);
+  sel.removeAllRanges(); sel.addRange(range);
 }
 function gnDeselectOnBackdrop(e) {
   if (e.target.id === 'gn-canvas' || e.target.classList.contains('gn-zone-wrap')) gnSelectElement(null);
