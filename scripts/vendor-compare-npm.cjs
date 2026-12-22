@@ -20,7 +20,7 @@ const CORRESPONDANCES = {
   'html2canvas-1.4.1.min.js': ['html2canvas', 'dist/html2canvas.min.js'],
   'idb-8.0.3.umd.js': ['idb', 'build/umd.js'],
   'file-saver-2.0.5.min.js': ['file-saver', 'dist/FileSaver.min.js'],
-  'mammoth-1.11.0.browser.min.js': ['mammoth', 'mammoth.browser.min.js'],
+  'mammoth-1.12.3.browser.min.js': ['mammoth', 'mammoth.browser.min.js'],
   'docx-9.8.1.js': ['docx', 'dist/index.iife.js']
 };
 // La seule modification admise (documentée dans vendor/LISEZMOI.md) : la ligne finale « //# sourceMappingURL=… » est retirée

@@ -19,7 +19,7 @@ Icônes : `lucide-static` (ISC) n'est PAS un fichier de `vendor/` : seules les ~
 | `jszip-3.10.1.min.js` | jszip | 3.10.1 |
 | `jspdf-4.2.1.umd.min.js` | jspdf | 4.2.1 |
 | `html2canvas-1.4.1.min.js` | html2canvas | 1.4.1 |
-| `mammoth-1.11.0.browser.min.js` | mammoth | 1.11.0 |
+| `mammoth-1.12.3.browser.min.js` | mammoth | 1.12.3 |
 | `odf-kit-0.14.3.esm.js` | odf-kit / fflate / marked (modules ESM) | voir le nom |
 | `odf-kit-reader-0.14.3.esm.js` | odf-kit / fflate / marked (modules ESM) | voir le nom |
 | `odf-kit-document-0.14.3.esm.js` | odf-kit / fflate / marked (modules ESM) | voir le nom |
@@ -51,7 +51,7 @@ Cette méthode a été rejouée sur les versions précédentes (odf-kit 0.13.10,
 Après toute mise à jour : `npm test`, puis un essai réel d'export et d'import ODT, d'export EPUB et des graphiques (tension, statistiques).
 
 ## Alertes connues
-- `mammoth@1.11.0` : `npm audit` signale (06/10/2026) 3 alertes modérées via `argparse` puis `sprintf-js` (GHSA-hp3w-g68c-fv3c, déni de service par précision illimitée). `argparse` ne sert qu'à l'outil en ligne de commande de mammoth : le fichier `mammoth-1.11.0.browser.min.js` servi par le site n'en contient pas (vérifié) et n'est pas concerné. La correction proposée par `npm audit` (`mammoth@0.3.29`) est une régression : à ne pas appliquer. À surveiller.
+- `mammoth@1.12.3` (22/12/2026, corrige GHSA-fp33-4hh4-xjj5, gravité élevée) : `npm audit` signalait (06/10/2026, en 1.11.0) 3 alertes modérées via `argparse` puis `sprintf-js` (GHSA-hp3w-g68c-fv3c, déni de service par précision illimitée). `argparse` ne sert qu'à l'outil en ligne de commande de mammoth : le fichier `mammoth-1.12.3.browser.min.js` servi par le site n'en contient pas (vérifié) et n'est pas concerné. La correction proposée par `npm audit` (`mammoth@0.3.29`) est une régression : à ne pas appliquer. À surveiller.
 - `docx` : l'ancien avis sur `nanoid@3.3.16` (docx 7.1.0) n'existe plus depuis la v9.40.0 (docx 9.8.1 embarque `nanoid` 6). `docx-9.8.1.js` est chargé par `ensureDocx()` (`js/export-format-utils.js`) à la première demande d'export : index.html ne le référence plus, `sw.js` le précache. `ImageRun` exige désormais `type` (`jpg`, `png`…).
 
 Police de lecture facilitée (v9.63.0, AUD-05-014) : `vendor/fonts/atkinson-hyperlegible-5.3.0-latin-{400,700}-{normal,italic}.woff2` copiés de `@fontsource/atkinson-hyperlegible@5.3.0` (jsDelivr, `files/atkinson-hyperlegible-latin-*.woff2`), licence SIL OFL 1.1 jointe (`LICENCE-OFL-atkinson.txt`), déclarés dans `css/style.css` (@font-face), `sw.js` (CORE_ASSETS) et `package.json`.

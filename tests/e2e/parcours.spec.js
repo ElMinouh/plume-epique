@@ -499,4 +499,19 @@ test.describe('Bulle de première configuration', () => {
     await expect(page.locator('#writer')).toBeVisible();
     expect(erreurs).toEqual([]);
   });
+  // v10.4.1 : la bibliothèque d'import Word (mammoth) est exercée dans un vrai navigateur avec un vrai fichier .docx.
+  test('importer un fichier Word : le texte est lu et la fenêtre d\'import s\'ouvre', async ({ page }) => {
+    const erreurs = surveillerErreurs(page);
+    const { Document, Packer, Paragraph, HeadingLevel } = require('docx');
+    const buffer = await Packer.toBuffer(new Document({ sections: [{ children: [
+      new Paragraph({ text: 'Chapitre un', heading: HeadingLevel.HEADING_1 }), new Paragraph('Il pleuvait sur la ville.'),
+      new Paragraph({ text: 'Chapitre deux', heading: HeadingLevel.HEADING_1 }), new Paragraph('Le soleil revint.')
+    ] }] }));
+    await ouvrirBibliotheque(page);
+    await page.setInputFiles('#lib-import-doc-file', { name: 'essai.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer });
+    await expect(page.locator('#docx-import-overlay')).toHaveClass(/active/);
+    await expect(page.locator('#docx-split-label')).toContainText('2 chapitres');
+    expect(await page.evaluate(() => _docxImportHtml)).toContain('Il pleuvait sur la ville.');
+    expect(erreurs).toEqual([]);
+  });
 });

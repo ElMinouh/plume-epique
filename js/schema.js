@@ -151,7 +151,7 @@ const VENDOR_LIBS = {
   jszip:       { src: 'vendor/jszip-3.10.1.min.js',                ready: () => typeof JSZip !== 'undefined' },
   jspdf:       { src: 'vendor/jspdf-4.2.1.umd.min.js',             ready: () => typeof jspdf !== 'undefined' && !!jspdf.jsPDF },
   html2canvas: { src: 'vendor/html2canvas-1.4.1.min.js',           ready: () => typeof html2canvas === 'function' },
-  mammoth:     { src: 'vendor/mammoth-1.11.0.browser.min.js',      ready: () => typeof mammoth !== 'undefined' }
+  mammoth:     { src: 'vendor/mammoth-1.12.3.browser.min.js',      ready: () => typeof mammoth !== 'undefined' }
 };
 const _libLoading = {};
 // Renvoie une promesse : true si la librairie est disponible (déjà chargée ou chargée maintenant), false sinon (échec du
