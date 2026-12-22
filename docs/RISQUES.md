@@ -35,6 +35,7 @@ Les dates de réexamen sont proposées (trois mois) et valent tant que le propri
 | Pas de mesure de performances ni de mémoire sur téléphone d'entrée de gamme (AUD-12 DEC-016) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
 | Pas de relecture humaine de la cryptographie ni du Worker de synchronisation (AUD-12 DEC-026) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
 | Un seul fournisseur d'IA (Google) : sa panne ou un blocage du compte coupe l'IA (AUD-12 DEC-018) | Accepté | 22/12/2026 | Repli de modèle en place ; un second fournisseur doublerait les destinataires des textes. Écriture, synchro et exports ne dépendent pas de l'IA | 22/03/2027 |
+| Pas de règle d'arrêt des audits internes ni de second évaluateur : évaluation faite surtout par le même évaluateur que le code (AUD-12 DEC-025) | Refusé | 22/12/2026 | Le propriétaire ne veut rien changer ; les tests, parcours navigateur et CI restent le contrôle courant | 22/03/2027 |
 | Une seule personne maintient le produit | Assumé | 18/10/2026 | Projet personnel | Sans objet ; limiter la surface fonctionnelle (AUD-09-010) |
 
 Effet cumulé à garder en tête : la clé de synchro est exposée, la clé de données peut rester en clair en session, la question
