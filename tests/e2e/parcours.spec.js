@@ -476,4 +476,27 @@ test.describe('Bulle de première configuration', () => {
     expect(g.dansEcran).toBe(true);
     expect(g.debord).toBeLessThanOrEqual(0);
   });
+  // AUD-12 DEC-025 (relecture croisée) : deux onglets sur le même manuscrit s'écrasaient sans message (reproduit avant correctif).
+  test('deux onglets : le même manuscrit ne s\'ouvre qu\'une fois, et se libère au retour à la bibliothèque', async ({ context, page }) => {
+    await ouvrirBibliotheque(page);
+    await creerProjet(page, 'Texte seul');
+    await expect(page.locator('#add-chapter-btn')).toBeVisible();
+    await page.click('#missions-skip-btn');
+    const b = await context.newPage();
+    const erreurs = surveillerErreurs(b);
+    await b.goto('/index.html');
+    await b.locator('[data-doc-id]').first().click();
+    await expect(b.locator('#toast')).toContainText('autre onglet');
+    expect(await b.evaluate(() => document.body.classList.contains('library-mode'))).toBe(true);
+    await page.evaluate(() => backToLibrary());
+    await b.locator('[data-doc-id]').first().click();
+    await expect(b.locator('#writer')).toBeVisible();
+    // l'onglet fermé libère aussi le manuscrit
+    await page.locator('[data-doc-id]').first().click();
+    expect(await page.evaluate(() => document.body.classList.contains('library-mode'))).toBe(true);
+    await b.close();
+    await page.locator('[data-doc-id]').first().click();
+    await expect(page.locator('#writer')).toBeVisible();
+    expect(erreurs).toEqual([]);
+  });
 });

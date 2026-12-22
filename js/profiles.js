@@ -231,12 +231,12 @@ async function saveProfilesIndex(idx) { await persistData('profiles', idx); }
 // ═══════════════════════════════════════════════════════
 let _profilesIndexLock = Promise.resolve();
 async function mutateProfilesIndex(mutator) {
-  const run = _profilesIndexLock.then(async () => {
+  const run = _profilesIndexLock.then(() => withTabLock('profiles', async () => {
     const idx = (await loadProfilesIndex()) || { version: 1, profiles: [] };
     const result = await mutator(idx);
     await saveProfilesIndex(idx);
     return result;
-  });
+  }));
   _profilesIndexLock = run.then(() => {}, () => {}); // la chaîne continue même si `mutator` échoue
   return run;
 }
@@ -935,11 +935,6 @@ async function submitMigration(legacy, encrypted) {
     wrapAnswer: await Crypto.encrypt(dek, Crypto.normalize(answer)),
     wrapCode: await Crypto.encrypt(dek, Crypto.normalizeCode(code))
   };
-  await mutateProfilesIndex(idx => {
-    idx.version = 1;
-    idx.profiles = [profil];
-  });
-
   // Le roman récupéré depuis l'ancien format mono-profil devient le premier
   // manuscrit de la bibliothèque de ce nouvel administrateur.
   if (!dbData.title) dbData.title = 'Mon projet';
@@ -950,6 +945,11 @@ async function submitMigration(legacy, encrypted) {
     chapterCount: (dbData.chapters||[]).length,
     wordCount: chaptersTotalWords((dbData.chapters||[]))
   }] });
+  // v10.4.0 : la liste des profils est écrite EN DERNIER ; au démarrage, sa présence fait effacer l'ancienne copie « main ».
+  await mutateProfilesIndex(idx => {
+    idx.version = 1;
+    idx.profiles = [profil];
+  });
 
   showRecoveryCode(code, name, async () => { await openProfile(profil, dek); });
 }

@@ -362,12 +362,12 @@ async function saveDocList(list) { await persistData(docListKey(_currentProfileI
 // ═══════════════════════════════════════════════════════
 let _docListLock = Promise.resolve();
 async function mutateDocList(mutator) {
-  const run = _docListLock.then(async () => {
+  const run = _docListLock.then(() => withTabLock('doclist_' + _currentProfileId, async () => {
     const list = await loadDocList();
     const result = await mutator(list);
     await saveDocList(list);
     return result;
-  });
+  }));
   _docListLock = run.then(() => {}, () => {}); // la chaîne continue même si `mutator` échoue
   return run;
 }
@@ -398,7 +398,7 @@ function coverKeyOf(d) {
   for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
   return AUTO_COVER_KEYS[h % AUTO_COVER_KEYS.length];
 }
-function showLibraryScreen() { document.body.classList.add('library-mode'); refreshPageTitle(); }
+function showLibraryScreen() { releaseDocTab(); document.body.classList.add('library-mode'); refreshPageTitle(); }
 function hideLibraryScreen() { document.body.classList.remove('library-mode'); refreshPageTitle(); }
 
 function formatRelativeDate(ts) {
@@ -1013,13 +1013,15 @@ async function renderLibraryShelf(sorted) {
 }
 
 async function openDocument(docId) {
+  // v10.4.0 : réservation AVANT la lecture, pour lire ce que l'autre onglet a fini d'écrire.
+  if (!(await claimDocTab(docId))) { toast('Ce projet est déjà ouvert dans un autre onglet. Fermez-le là-bas, ou revenez à sa bibliothèque.', 'error'); return; }
   const dataKey = docDataKey(_currentProfileId, docId);
   const lireVersion = () => (typeof getSyncVersion === 'function' ? getSyncVersion(dataKey) : 0);
   const versionAvantLecture = lireVersion();
   let stored = await loadData(dataKey);
-  if (!stored || !stored._enc) { toast('Projet introuvable.', 'error'); return; }
+  if (!stored || !stored._enc) { releaseDocTab(); toast('Projet introuvable.', 'error'); return; }
   let dec = await Crypto.decrypt(stored.data, _dataKey);
-  if (!dec) { toast('Impossible de déchiffrer ce projet.', 'error'); return; }
+  if (!dec) { releaseDocTab(); toast('Impossible de déchiffrer ce projet.', 'error'); return; }
   // v9.53.1 — loadData() renvoie la copie locale tout de suite et rafraîchit en arrière-plan : si ce
   // rafraîchissement a adopté une version plus récente PENDANT le déchiffrement (avant que le
   // manuscrit soit marqué ouvert, donc avant que onRemoteVersionAdopted puisse recharger l'éditeur),
@@ -1034,6 +1036,7 @@ async function openDocument(docId) {
   let opened;
   try { opened = migrateDb(JSON.parse(dec)); }
   catch (e) {
+    releaseDocTab();
     // v9.26.0 (AUD-01-018) — manuscrit d'une version plus récente de Plume :
     // on n'y touche pas, et on relance la recherche de mise à jour.
     toast(e && e.message ? e.message : 'Impossible d\'ouvrir ce projet.', 'error');
@@ -1072,6 +1075,7 @@ async function createNewTextDocument(preset) {
     list.documents.push({ id:docId, title:dbData.title, docType:'texte', lastModified:Date.now(), chapterCount:dbData.chapters.length, wordCount:chaptersTotalWords(dbData.chapters), wordGoal:dbData.wordGoal || 0, cover:'auto' });
   });
   db = dbData;
+  await claimDocTab(docId); // identifiant neuf : toujours libre
   _currentDocumentId = docId;
   cur = 0;
   hideLibraryScreen();

@@ -299,6 +299,28 @@ function _docFindInText(text, q) {
   });
   return { total: occs.length, snippets };
 }
+// ═══════════════════════════════════════════════════════
+// PLUSIEURS ONGLETS (v10.4.0, AUD-12 DEC-025 — relecture croisée) : chaque onglet garde sa propre copie du manuscrit en
+// mémoire ; deux onglets sur le même manuscrit s'écrasaient sans message (reproduit). Verrous du navigateur (Web Locks),
+// libérés tout seuls à la fermeture de l'onglet ; sans cette fonction du navigateur, comportement d'avant.
+// ═══════════════════════════════════════════════════════
+function tabLocks() { return typeof navigator !== 'undefined' && navigator.locks ? navigator.locks : null; }
+// Lecture-modification-écriture d'un index partagé : un seul onglet à la fois.
+function withTabLock(name, fn) { const locks = tabLocks(); return locks ? locks.request('plume_' + name, () => fn()) : fn(); }
+let _docTab = null; // manuscrit réservé par CET onglet : { name, release }
+function releaseDocTab() { if (_docTab) { _docTab.release(); _docTab = null; } }
+// false : déjà ouvert dans un autre onglet (la réservation précédente de cet onglet est alors conservée).
+async function claimDocTab(docId) {
+  const name = 'plume_doc_' + docId, locks = tabLocks();
+  if (!locks || (_docTab && _docTab.name === name)) return true;
+  return new Promise(resolve => {
+    locks.request(name, { ifAvailable: true }, lock => {
+      if (!lock) { resolve(false); return undefined; }
+      return new Promise(release => { releaseDocTab(); _docTab = { name, release }; resolve(true); });
+    }).catch(() => resolve(true));
+  });
+}
+
 const DOC_TYPES = {
   texte: {
     label: 'Texte',

@@ -260,6 +260,7 @@ async function createNewGraphicNovel() {
     list.documents.push({ id:docId, title:dbData.title, docType:'roman_graphique', lastModified:Date.now(), chapterCount:1, wordCount:0, wordGoal:0, cover:'auto' });
   });
   db = dbData;
+  await claimDocTab(docId); // identifiant neuf : toujours libre
   _currentDocumentId = docId;
   cur = 0;
   hideLibraryScreen();

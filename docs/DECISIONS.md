@@ -99,3 +99,9 @@ Les exports du roman graphique (`js/gn-export.js`, v10.1.0) et le panneau Systè
 
 ## Fin des audits internes en boucle (22/12/2026, AUD-12 DEC-025)
 Plus d'audit interne complet. Un nouveau contrôle n'a lieu que sur déclencheur : perte ou fuite de données, ouverture hors du foyer, refonte majeure. Tout rapport dit qui a évalué et est rédigé ou relu par un second évaluateur (personne ou autre IA). Les contrôles courants (tests, parcours navigateur, CI, vérification après push) ne changent pas.
+
+## Un manuscrit, un onglet (22/12/2026, v10.4.0, relecture croisée AUD-12 DEC-025)
+
+Chaque onglet garde sa copie du manuscrit en mémoire : deux onglets sur le même manuscrit s'écrasaient (reproduit). Choix : verrous du navigateur (Web Locks, `claimDocTab` / `withTabLock` dans `js/schema.js`) ; le second onglet refuse d'ouvrir. Écarté : fusionner les deux copies (risque plus grand que le défaut). Non couverts : renommer ou supprimer depuis la bibliothèque d'un autre onglet, fusions d'index faites par la synchro en arrière-plan, navigateur sans Web Locks.
+
+Autres constats de la relecture, laissés en l'état : quota IA contournable en changeant d'identifiant de profil (suppose la clé de la famille) ; image R2 écrite avant sa fiche (une clé = une image) ; profil en mémoire non rafraîchi après récupération (aucune conséquence trouvée).
