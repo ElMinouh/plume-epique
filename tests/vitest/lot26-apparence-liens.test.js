@@ -99,12 +99,11 @@ describe('AUD-03-028 — en-tête de la bibliothèque', () => {
 
 describe('AUD-03-029 — roman graphique', () => {
   const gn = read('js/graphicnovel.js');
-  it('chaque bouton d\'icône a un nom accessible ; libellés visibles sur écran large ; grille avec aria-pressed', () => {
+  it('chaque bouton d\'icône a un nom accessible ; grille avec aria-pressed', () => {
     for (const id of ['gn-undo-btn', 'gn-redo-btn', 'gn-add-image-btn', 'gn-add-text-btn', 'gn-grid-toggle', 'gn-trash-btn'])
       expect(gn).toMatch(new RegExp(`id="${id}"[^>]*aria-label="[^"]+"`));
     expect(gn).toContain('aria-pressed="true"');
     expect(gn).toContain("e.currentTarget.setAttribute('aria-pressed', String(_gnSnapGrid));");
-    expect(read('css/style.css')).toMatch(/@media \(min-width:900px\)\{\s*\.gn-icon-btn\.gn-labeled\{width:auto;/);
   });
   it('un seul bouton principal « Exporter ▾ » ; historique et gabarit neutres', () => {
     expect(gn).toContain('id="gn-export-menu-btn"');

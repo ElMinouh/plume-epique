@@ -1244,7 +1244,11 @@ function gnSetActivePage(i) {
   _gnActivePage = i; _gnSelectedElId = null; _gnPreviewGabarit = null;
   renderGraphicNovelScreen();
 }
-function gnPreviewGabarit(key) { _gnPreviewGabarit = key; gnRenderGabaritsPanel(); gnRenderCanvas(); }
+function gnPreviewGabarit(key) {
+  _gnPreviewGabarit = key; gnRenderGabaritsPanel(); gnRenderCanvas();
+  // v10.6.1 : en colonne unique, les gabarits sont sous la page ; on ramène l'aperçu (et « Appliquer ») à l'écran.
+  if (!gnIsDesktop()) document.querySelector('#gn-canvas .gn-preview-banner')?.scrollIntoView({ block:'nearest' });
+}
 // Enregistrer la page active comme gabarit réutilisable (Lot 5, audit #20) :
 // uniquement la disposition (positions/tailles/types/mise en forme du
 // texte) — jamais le contenu ni les images, pour rester un vrai gabarit
@@ -1273,10 +1277,16 @@ function gnDeleteCustomGabarit(id) {
   gnRenderGabaritsPanel();
   gnRenderCanvas();
 }
-function gnApplyPreviewGabarit() {
+async function gnApplyPreviewGabarit() {
   const gab = gnResolveGabarit(_gnPreviewGabarit);
   if (!gab) return;
-  db.pages[_gnActivePage].elements = gab.build();
+  const page = db.pages[_gnActivePage];
+  // v10.6.1 : le gabarit remplace tout le contenu ; on le dit avant d'effacer une image placée ou un texte saisi.
+  if (page.elements.some(e => e.imageId || (e.content || '').trim())) {
+    const ok = await showConfirmModal({ title:'Remplacer le contenu de la page ?', message:'Le gabarit retire les images et les textes de cette page. « Annuler » les fait revenir.', confirmLabel:'Remplacer la page', danger:true });
+    if (!ok) return;
+  }
+  page.elements = gab.build();
   _gnPreviewGabarit = null;
   saveGraphicNovel();
   renderGraphicNovelScreen();

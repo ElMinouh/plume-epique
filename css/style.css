@@ -1847,11 +1847,23 @@ html[data-text-width="pleine"]{--text-w:none;}
 .lib-dropdown .toolbar-menu{left:auto;right:0;z-index:300;min-width:200px;}
 /* AUD-03-029 : roman graphique — libellés à côté des icônes sur écran large, menu Exporter, texte d'information lisible */
 .gn-btn-label{display:none;}
-@media (min-width:900px){
+@media (min-width:1200px){
   .gn-icon-btn.gn-labeled{width:auto;padding:0 10px;display:inline-flex;align-items:center;gap:2px;}
   .gn-icon-btn.gn-labeled .gn-btn-label{display:inline;margin-left:4px;font-size:var(--fs-sm);}
 }
 .gn-dd{position:relative;}
+/* v10.6.1 : sous 1200 px les boutons restent en icônes et la barre passe à la ligne au lieu de couper « Exporter ».
+   Sous 900 px, la colonne unique défile en entier : avec la grille « auto 1fr auto », les réglages prenaient toute la
+   hauteur et la page était écrasée dans une bande d'environ 50 px, sans « Appliquer » ni « Ajouter une image ». */
+@media (max-width:1199px){
+  .gn-toolbar,.gn-tb-tools{flex-wrap:wrap;}
+}
+@media (max-width:900px){
+  .gn-body{display:flex;flex-direction:column;overflow-y:auto;}
+  .gn-body > *{flex:none;}
+  .gn-canvas-wrap{overflow:visible;}
+  .gn-side-right{overflow:visible;}
+}
 .gn-dd .toolbar-menu{left:auto;right:0;z-index:300;min-width:260px;}
 .gn-storage-info{font-size:var(--fs-xs);color:var(--text-muted);line-height:var(--lh-normal);margin-top:8px;}
 /* AUD-03-030 : relation nommée */

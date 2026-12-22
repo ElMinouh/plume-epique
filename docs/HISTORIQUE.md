@@ -606,12 +606,17 @@ Worker sur une base KV simulée. Le test échoue sur le code d'avant la v8.1.0
 
 ---
 
-# Journal des versions (v9.41.0 à v10.6.0)
+# Journal des versions (v9.41.0 à v10.6.1)
 
 > Déplacé **tel quel** du README le 22/12/2026 (AUD-12 DEC-023). Chaque puce décrit la version citée : une version
 > plus récente peut l'avoir modifiée. Pour l'état actuel, voir le [README](../README.md). Les nouvelles entrées s'ajoutent en tête.
 
 ## Fonctions et corrections
+
+- **v10.6.1 (22/12/2026), roman graphique sur petit écran** : sous 900 px, la page était écrasée dans une bande d'environ
+  50 px et « Appliquer à cette page » et « Ajouter une image » étaient hors d'atteinte ; l'écran défile désormais en
+  entier. Sous 1200 px, les boutons restent en icônes et la barre d'outils passe à la ligne au lieu de couper
+  « Exporter ». Appliquer un gabarit sur une page qui contient une image ou du texte demande confirmation.
 
 - **Premiers pas** (v9.41.0) : le premier écran propose « clé de la famille » ou « écrire sur cet appareil seulement » ; la configuration de la sauvegarde GitHub est **facultative** (bulle « Plus tard », panneau Système toujours fermable, rappel discret dans la bibliothèque) ; une seule bulle d'aide à la fois ; un clic sur un type de projet le crée.
 - **Types de document** (v9.85.0) : un registre (`DOC_TYPES`, `schema.js`) dit ce que sait faire chaque type (texte, roman graphique) ; Ctrl+S, Z, Y, E et F l'interrogent. Ctrl+F cherche aussi dans le texte des pages d'un roman graphique.
