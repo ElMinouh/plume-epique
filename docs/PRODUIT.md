@@ -64,7 +64,7 @@ série d'écriture, synchronisation, sauvegarde GitHub et JSON, exports.
 | Rechercher et remplacer | **Comblé** en v10.6.0 (lot 3) | Renommer un personnage oblige à corriger chaque bloc |
 | Statut brouillon / relecture / final par page | Voulu | L'objectif en pages suffit |
 | Fiches personnages, lieux, quêtes | Voulu | Outil du roman long, coûteux à intégrer |
-| Assistant IA et synonymes | Voulu | Les textes des planches sont courts |
+| Assistant IA (discussion, résumé, incohérences) et synonymes | Voulu | Les textes des planches sont courts ; la reformulation IA d'un bloc existe déjà |
 | Dictée, lecture à voix haute, mode Focus, sprint | Voulu | Confort d'écriture longue ou périphérie gelée |
 
 La bande dessinée ne démarre pas avant les trois lots. Un nouveau type de document reprend ce tableau.
