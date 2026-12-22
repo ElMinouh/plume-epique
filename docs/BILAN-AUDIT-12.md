@@ -22,6 +22,9 @@ Audit du 07/12/2026 sur la v9.104.0 : 32 décisions (DEC-001 à DEC-032), score 
 | DEC-022 | Empreinte de style inexpliquée dans la CSP | doc | **livré le 22/12/2026** (option A) : elle sert aux exports en image (html2canvas) ; conservée, commentée dans `_headers` et vérifiée par un test |
 | DEC-023 | Alléger le README | doc | **livré le 22/12/2026** (option A) : README réduit à l'état actuel ; puces datées déplacées telles quelles dans `docs/HISTORIQUE.md` |
 | DEC-024 | Seuils pour les limites de l'offre gratuite | doc | **livré le 22/12/2026** (option A) : tableau limite / seuil / action dans `docs/EXPLOITATION.md` §7 |
-| Autres (DEC-027 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
+| DEC-027 | Déverrouillage par clé d'accès (passkey) | — | **refusé pour le moment le 22/12/2026 ; possibilité gardée en mémoire** (voir `docs/RISQUES.md`) |
+| DEC-028 à 032 | Sauvegarde vers un dossier, Markdown, fusion de synchro par chapitre, assistant local, interface en anglais | — | **refusés pour le moment par le propriétaire le 22/12/2026** |
 
 Note de version : 10.0.0 est un choix du propriétaire (07/12/2026) ; aucune rupture de format de données.
+
+**Audit clos le 22/12/2026** : les 32 décisions ont reçu une réponse (livrées ou refusées). Reste possible plus tard : DEC-027.

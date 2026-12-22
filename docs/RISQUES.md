@@ -36,6 +36,7 @@ Les dates de réexamen sont proposées (trois mois) et valent tant que le propri
 | Pas de relecture humaine de la cryptographie ni du Worker de synchronisation (AUD-12 DEC-026) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
 | Un seul fournisseur d'IA (Google) : sa panne ou un blocage du compte coupe l'IA (AUD-12 DEC-018) | Accepté | 22/12/2026 | Repli de modèle en place ; un second fournisseur doublerait les destinataires des textes. Écriture, synchro et exports ne dépendent pas de l'IA | 22/03/2027 |
 | `innerHTML` non inventoriés et pas de Trusted Types : un oubli d'échappement permettrait d'injecter du HTML, par exemple par un texte importé (AUD-12 DEC-015) | Refusé | 22/12/2026 | La CSP bloque les scripts insérés ; reste le faux formulaire ou le lien trompeur. Coût élevé pour un usage familial. À reprendre si le produit s'ouvre à d'autres foyers | 22/03/2027 |
+| Pas de déverrouillage par clé d'accès (passkey) : pas de second facteur, la question secrète reste la porte la plus faible (AUD-12 DEC-027) | Refusé pour le moment, **à reconsidérer** | 22/12/2026 | Coût élevé (5 à 8 jours et essais sur plusieurs appareils) ; prise en charge variable selon les navigateurs, à vérifier avant tout projet | 18/01/2027, avec la question secrète |
 | Une seule personne maintient le produit | Assumé | 18/10/2026 | Projet personnel | Sans objet ; limiter la surface fonctionnelle (AUD-09-010) |
 
 Effet cumulé à garder en tête : la clé de synchro est exposée, la clé de données peut rester en clair en session, la question
