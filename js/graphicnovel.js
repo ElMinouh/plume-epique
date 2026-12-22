@@ -69,6 +69,7 @@ function openGraphicNovelScreen() {
   _gnActivePage = 0; _gnSelectedElId = null; _gnPreviewGabarit = null;
   const titleEl = document.getElementById('gn-doc-title');
   if (titleEl) titleEl.textContent = db.title || 'Sans titre';
+  applyComfort('spell', loadComfort('spell')); // AUD-12 DEC-020 : le titre et les blocs suivent le réglage du correcteur
   // Corbeille (Lot 3) : purge les entrées expirées à chaque ouverture, jamais
   // en cours d'édition — voir gnPurgeOldTrash().
   gnPurgeOldTrash();
@@ -822,7 +823,8 @@ async function gnRenderCanvas(exportMode) {
         zone.innerHTML = `<div class="gn-zt-body">${el.align==='center' ? 'Titre de la page' : 'Texte…'}</div>`;
       } else {
         zone.contentEditable = exportMode ? 'false' : 'true';
-        zone.spellcheck = false;
+        // AUD-12 DEC-020 : même réglage que l'éditeur de texte (avant : désactivé d'office) ; jamais de soulignement à l'export.
+        zone.spellcheck = !exportMode && loadComfort('spell') === 'on';
         zone.textContent = el.content || '';
         zone.dataset.placeholder = 'Texte…';
         gnApplyTextStyle(zone, el);

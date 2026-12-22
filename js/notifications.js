@@ -40,7 +40,7 @@ const COMFORT = {
 function loadComfort(name) { const c = COMFORT[name]; try { const v = localStorage.getItem(c.key); return c.vals.includes(v) ? v : c.def; } catch (e) { return c.def; } }
 function applyComfort(name, v) {
   if (name === 'spell') {
-    ['writer', 'focus-writer', 'chapter-title'].forEach(id => { const el = document.getElementById(id); if (el) el.spellcheck = v === 'on'; });
+    ['writer', 'focus-writer', 'chapter-title', 'gn-doc-title'].forEach(id => { const el = document.getElementById(id); if (el) el.spellcheck = v === 'on'; });
     document.documentElement.dataset.spell = v;
   } else document.documentElement.dataset[name] = v;
 }

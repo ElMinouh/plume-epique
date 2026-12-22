@@ -365,6 +365,22 @@ test.describe('Parcours navigateur', () => {
   });
 
   // AUD-09-009 : le correcteur du navigateur est actif par défaut dans l'éditeur (un choix déjà fait reste prioritaire).
+  // AUD-12 DEC-020 (parité) : les planches désactivaient le correcteur d'office, quel que soit le réglage.
+  for (const [reglage, attendu] of [[null, true], ['off', false]]) {
+    test(`roman graphique : blocs de texte et titre suivent le réglage du correcteur (${reglage || 'par défaut'})`, async ({ page }) => {
+      const erreurs = surveillerErreurs(page);
+      if (reglage) await page.addInitScript(v => localStorage.setItem('plume_spellcheck', v), reglage);
+      await ouvrirBibliotheque(page);
+      await creerProjet(page, 'Roman graphique');
+      await page.click('#gn-add-text-btn');
+      const bloc = page.locator('#gn-canvas [contenteditable="true"]').first();
+      await expect(bloc).toBeVisible();
+      expect(await bloc.evaluate(el => el.spellcheck)).toBe(attendu);
+      expect(await page.locator('#gn-doc-title').evaluate(el => el.spellcheck)).toBe(attendu);
+      expect(erreurs).toEqual([]);
+    });
+  }
+
   test('éditeur : la correction orthographique est activée par défaut', async ({ page }) => {
     const erreurs = surveillerErreurs(page);
     await ouvrirBibliotheque(page);
