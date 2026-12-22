@@ -96,3 +96,6 @@ Nouveau module = fichier ESM chargé à la demande ; helpers communs uniquement 
 
 ## Découpage des gros fichiers : deux lots, puis un seuil (08/12/2026, AUD-12 DEC-005)
 Les exports du roman graphique (`js/gn-export.js`, v10.1.0) et le panneau Système avec l'interface des conflits (`js/lib-systeme.js`, v10.2.0) sont des modules ESM chargés à la demande : `graphicnovel.js` 141 → 115 Ko, `library.js` 124 → 111 Ko. La grille et l'étagère de la bibliothèque ne sont pas extraites (elles servent dès l'ouverture). `router.js` (131 Ko) n'est volontairement pas touché : il porte le moteur de synchronisation, zone de l'incident de perte de données de 2026-07-27, et rien ne le fait grossir. La cible « moins de 100 Ko » est remplacée par une règle : **un fichier JS est découpé dès qu'il atteint 140 Ko**, avant le plafond testé de 150 Ko.
+
+## Fin des audits internes en boucle (22/12/2026, AUD-12 DEC-025)
+Plus d'audit interne complet. Un nouveau contrôle n'a lieu que sur déclencheur : perte ou fuite de données, ouverture hors du foyer, refonte majeure. Tout rapport dit qui a évalué et est rédigé ou relu par un second évaluateur (personne ou autre IA). Les contrôles courants (tests, parcours navigateur, CI, vérification après push) ne changent pas.
