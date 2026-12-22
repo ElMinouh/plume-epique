@@ -17,6 +17,7 @@ Audit du 07/12/2026 sur la v9.104.0 : 32 décisions (DEC-001 à DEC-032), score 
 | DEC-005 | Découper les trois gros fichiers | v10.1.0 et v10.2.0 (lots 1 et 2) | **clos le 08/12/2026** (voir `docs/DECISIONS.md`) : exports du roman graphique dans `js/gn-export.js` (`graphicnovel.js` 141 → 115 Ko) ; panneau Système et interface des conflits dans `js/lib-systeme.js` (`library.js` 124 → 111 Ko). La grille et l'étagère de `library.js` ne sont pas extraites : elles servent dès l'ouverture de la bibliothèque. `router.js` (131 Ko, dont le moteur de synchronisation) n'est volontairement pas touché ; la cible « moins de 100 Ko » est remplacée par un seuil de découpage à 140 Ko |
 | DEC-012 | Tests liés au texte du code | doc | **livré le 22/12/2026** (option A) : règle « un nouveau test vérifie un comportement » et mesure de départ, 26,9 % des assertions sur le texte du code ; les anciens tests ne sont pas réécrits |
 | DEC-013 | Budget de surface et systèmes d'aide | doc | **livré le 22/12/2026** (option A) : tableau des cinq aides et règle dans `docs/PRODUIT.md` ; aucune aide retirée, faute de mesure d'usage |
-| Autres (DEC-015, 020, 022 à 024, 027 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
+| DEC-015 | Réduire les `innerHTML`, Trusted Types | — | **refusé par le propriétaire le 22/12/2026** (voir `docs/RISQUES.md`) |
+| Autres (DEC-020, 022 à 024, 027 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
 
 Note de version : 10.0.0 est un choix du propriétaire (07/12/2026) ; aucune rupture de format de données.

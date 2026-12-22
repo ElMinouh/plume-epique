@@ -35,6 +35,7 @@ Les dates de réexamen sont proposées (trois mois) et valent tant que le propri
 | Pas de mesure de performances ni de mémoire sur téléphone d'entrée de gamme (AUD-12 DEC-016) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
 | Pas de relecture humaine de la cryptographie ni du Worker de synchronisation (AUD-12 DEC-026) | Refusé | 08/12/2026 | Le propriétaire n'en veut pas | 08/03/2027 |
 | Un seul fournisseur d'IA (Google) : sa panne ou un blocage du compte coupe l'IA (AUD-12 DEC-018) | Accepté | 22/12/2026 | Repli de modèle en place ; un second fournisseur doublerait les destinataires des textes. Écriture, synchro et exports ne dépendent pas de l'IA | 22/03/2027 |
+| `innerHTML` non inventoriés et pas de Trusted Types : un oubli d'échappement permettrait d'injecter du HTML, par exemple par un texte importé (AUD-12 DEC-015) | Refusé | 22/12/2026 | La CSP bloque les scripts insérés ; reste le faux formulaire ou le lien trompeur. Coût élevé pour un usage familial. À reprendre si le produit s'ouvre à d'autres foyers | 22/03/2027 |
 | Une seule personne maintient le produit | Assumé | 18/10/2026 | Projet personnel | Sans objet ; limiter la surface fonctionnelle (AUD-09-010) |
 
 Effet cumulé à garder en tête : la clé de synchro est exposée, la clé de données peut rester en clair en session, la question
@@ -52,7 +53,7 @@ l'appareil). Ce n'est pas nul, mais c'est cohérent avec un usage familial (`doc
 | Copier `C:\Secrets\Plume\PASSPHRASE-SAUVEGARDE.txt` dans un gestionnaire de mots de passe ; lancer `node scripts/sauvegarder-d1.cjs` chaque semaine | AUD-07-017, AUD-12 DEC-003 | **Écart constaté le 07/12/2026** : la dernière sauvegarde datait du 16/10/2026 (objectif de reprise de 7 jours dépassé). Sauvegarde refaite le 07/12/2026 (`plume-sync-2026-12-07.sql.enc`). Régularité : **tâche planifiée Windows « Plume - sauvegarde hebdomadaire D1 »** créée le 07/12/2026 (lundi 10 h, rattrapage si le poste était éteint, journal `C:\Secrets\Plumeackups-d1\journal-sauvegarde.txt`, essai réussi, première exécution prévue le 14/12/2026) ; elle ne s'exécute que si le poste est allumé et la session ouverte : la revue trimestrielle (DEC-007) la contrôlera. Copie de la phrase secrète dans le gestionnaire de mots de passe (NordPass) : **Fait et vérifié le 07/12/2026** : la première saisie à la main était fausse (31 caractères au lieu de 43), remplacée par un collage ; comparaison avec le fichier sans afficher la phrase : identiques |
 | Purger les anciennes versions OneDrive du fichier de clé | AUD-06-012 | Non fait, lié à la décision ci-dessus (rotation refusée) |
 | Tests avec 3 à 5 vraies personnes, appareils réels, lecteurs d'écran | AUD-03-035, AUD-05, AUD-08-025 | Non fait (hors code) |
-| Trusted Types (rapport) : repoussé « une fois les `innerHTML` assainis » | AUD-06-022 | Non vérifié : à contrôler au lot 7 de l'AUD-09 |
+| Trusted Types (rapport) : repoussé « une fois les `innerHTML` assainis » | AUD-06-022 | **Refusé** le 22/12/2026 (AUD-12 DEC-015, voir « Risques acceptés ») |
 | Roman graphique sur tablette : le placement libre des blocs est réservé aux écrans de plus de 900 px (AUD-09-015) ; l'aide du livre illustré l'annonce. À tester sur tablette réelle avant de coder un glisser tactile | AUD-09-015, AUD-08-025 | Non fait (hors code) |
 
 ## Comment tenir ce registre
