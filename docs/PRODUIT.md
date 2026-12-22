@@ -52,6 +52,23 @@ par foyer sur le serveur, politique de confidentialité d'éditeur, interface en
 | Accessibilité | WCAG 2.2 AA visé ; tests avec de vraies personnes et lecteurs d'écran à faire (hors code) |
 | Évolution | Une seule personne maintient : préférer peu de fonctions bien faites à beaucoup de fonctions secondaires |
 
+## Parité roman / roman graphique (AUD-12 DEC-020, validé le 22/12/2026)
+
+Communs aux deux : annuler et rétablir, recherche globale, corbeille, historique des versions, objectif (mots ou pages),
+série d'écriture, synchronisation, sauvegarde GitHub et JSON, exports.
+
+| Absent du roman graphique | Décision | Raison |
+|---|---|---|
+| Correcteur orthographique (désactivé d'office) | **À combler** (lot 1) | Des fautes partent dans le livre imprimé |
+| Mode Lecture (feuilleter le livre sans les outils) | **À combler** (lot 2) | Relire avant d'exporter |
+| Rechercher et remplacer | **À combler** (lot 3) | Renommer un personnage oblige à corriger chaque bloc |
+| Statut brouillon / relecture / final par page | Voulu | L'objectif en pages suffit |
+| Fiches personnages, lieux, quêtes | Voulu | Outil du roman long, coûteux à intégrer |
+| Assistant IA et synonymes | Voulu | Les textes des planches sont courts |
+| Dictée, lecture à voix haute, mode Focus, sprint | Voulu | Confort d'écriture longue ou périphérie gelée |
+
+La bande dessinée ne démarre pas avant les trois lots. Un nouveau type de document reprend ce tableau.
+
 ## Systèmes d'aide et budget de surface (AUD-12 DEC-013, 22/12/2026)
 
 | Aide | Rôle | Apparaît | Code |
