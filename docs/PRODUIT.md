@@ -52,6 +52,23 @@ par foyer sur le serveur, politique de confidentialité d'éditeur, interface en
 | Accessibilité | WCAG 2.2 AA visé ; tests avec de vraies personnes et lecteurs d'écran à faire (hors code) |
 | Évolution | Une seule personne maintient : préférer peu de fonctions bien faites à beaucoup de fonctions secondaires |
 
+## Systèmes d'aide et budget de surface (AUD-12 DEC-013, 22/12/2026)
+
+| Aide | Rôle | Apparaît | Code |
+|---|---|---|---|
+| Bulle « Configuration initiale » | Mettre en place la sauvegarde GitHub | Seule, à l'entrée dans la bibliothèque, tant que le profil ne l'a pas passée | `js/library.js` |
+| Carte « Premiers pas » (3 missions) | Apprendre en faisant : écrire, ajouter un personnage, lire | Seule, à l'ouverture d'un manuscrit, une fois par profil ; rejouable depuis « Aide et raccourcis » | `js/notifications.js` |
+| Visite de la bibliothèque | Montrer l'écran de la bibliothèque | À la demande (menu d'aide de la bibliothèque) | `js/fulltour.js` |
+| Visite complète (33 étapes) | Présenter toutes les fonctions de l'éditeur | À la demande (bibliothèque ou « Aide et raccourcis ») ; périphérie gelée | `js/fulltour.js` |
+| Fenêtre « Aide et raccourcis » (touche `?`) | Point d'entrée : raccourcis, premiers pas, visite, confidentialité | À la demande | `js/notifications.js` |
+
+Les textes d'aide à côté des champs et les états vides ne sont pas des systèmes d'aide : ils restent libres.
+
+**Règle :** pas de nouveau système d'aide (bulle, visite, carte, fenêtre). Une nouvelle explication prend place dans un
+système du tableau, ou en remplace un. Toute nouvelle fonction dit à quelle catégorie elle appartient (cœur, soutien,
+périphérie, voir plus bas) ; une fonction de soutien ou de périphérie de plus suppose de dire ce qu'elle remplace ou
+pourquoi la surface grandit. Deux aides seulement s'ouvrent seules : ne pas en ajouter une troisième.
+
 ## Noms
 
 - **Plume** : nom affiché (titre de la page, manifeste, interface).
