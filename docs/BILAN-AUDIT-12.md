@@ -19,6 +19,7 @@ Audit du 07/12/2026 sur la v9.104.0 : 32 décisions (DEC-001 à DEC-032), score 
 | DEC-013 | Budget de surface et systèmes d'aide | doc | **livré le 22/12/2026** (option A) : tableau des cinq aides et règle dans `docs/PRODUIT.md` ; aucune aide retirée, faute de mesure d'usage |
 | DEC-015 | Réduire les `innerHTML`, Trusted Types | — | **refusé par le propriétaire le 22/12/2026** (voir `docs/RISQUES.md`) |
 | DEC-020 | Parité du roman graphique avant la bande dessinée | doc, puis 3 lots | **tableau validé le 22/12/2026** (option B) dans `docs/PRODUIT.md` ; lot 1 (correcteur) livré en **v10.4.3**, lot 2 (mode Lecture) en **v10.5.0**, lot 3 (rechercher-remplacer) en **v10.6.0** : parité terminée. **Défaut trouvé au lot 2, corrigé en v10.5.1** : la frappe juste après l'ajout d'un bloc de texte était perdue (les poignées déclenchaient une fausse étiquette « texte tronqué » où se plaçait le curseur) |
-| Autres (DEC-022 à 024, 027 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
+| DEC-022 | Empreinte de style inexpliquée dans la CSP | doc | **livré le 22/12/2026** (option A) : elle sert aux exports en image (html2canvas) ; conservée, commentée dans `_headers` et vérifiée par un test |
+| Autres (DEC-023, 024, 027 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
 
 Note de version : 10.0.0 est un choix du propriétaire (07/12/2026) ; aucune rupture de format de données.

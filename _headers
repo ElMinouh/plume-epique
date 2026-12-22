@@ -10,3 +10,6 @@
 
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
+
+# style-src : l'unique empreinte 'sha256-…' autorise la feuille de style que html2canvas insère pendant les exports en image
+# (masquage des pseudo-éléments). Elle change avec la bibliothèque : tests/vitest/lot-aud12-csp.test.js le vérifie (AUD-12 DEC-022).
