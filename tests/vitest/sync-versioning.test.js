@@ -157,7 +157,10 @@ describe('Versionnage de la synchro — incident du 27/07/2026', () => {
     await a.persistData('profiles', IDX('Cyril', 'Soren'));
     await settle();
 
-    await b.loadData('profiles'); // 1er appel : renvoie le local, rapatrie en fond
+    // v10.4.2 : depuis que la 1re lecture garde une copie locale aussi sans IndexedDB, cet appareil passe par le
+    // rafraîchissement en arrière-plan (comme avec IndexedDB) : on lève son délai minimal de 2 minutes.
+    vm.runInContext('SYNC_BACKGROUND_PULL_COOLDOWN_MS = 0;', b);
+    expect(noms(await b.loadData('profiles'))).toEqual(['Cyril']); // 1er appel : renvoie le local, rapatrie en fond
     await settle();
     expect(noms(await b.loadData('profiles'))).toEqual(['Cyril', 'Soren']);
   });

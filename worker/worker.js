@@ -24,6 +24,25 @@ const ALLOWED_ORIGIN = 'https://plume-epique.pages.dev';
 // 429/503. Le compteur vit dans D1 (binding DB, même base que la synchro) ; sans binding ou en cas d'erreur de la base,
 // le plafond est simplement ignoré (l'IA ne doit pas tomber à cause de son compteur).
 const DEFAULT_DAILY_LIMIT = 200;
+// AUD-12 DEC-025 (relecture croisée) : l'identifiant de profil est déclaré par le client ; en changer remettait le compteur
+// à zéro. Plafond GLOBAL en plus (AI_DAILY_GLOBAL_LIMIT), compté sous une ligne dont le nom ne peut pas être un profil.
+const DEFAULT_GLOBAL_LIMIT = 600;
+const GLOBAL_PID = '__total__';
+
+// Corps lu par morceaux, arrêt dès le plafond dépassé (renvoie null) : un corps sans Content-Length n'est plus chargé en entier.
+async function readBodyCapped(request, maxBytes) {
+  if (!request.body) return '';
+  const reader = request.body.getReader(), dec = new TextDecoder();
+  let total = 0, out = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) { try { await reader.cancel(); } catch (e) { /* déjà fermé */ } return null; }
+    out += dec.decode(value, { stream: true });
+  }
+  return out + dec.decode();
+}
 // v10.3.0 (AUD-12 DEC-018) — REPLI DE MODÈLE. Un seul modèle écrit en dur : son retrait par Google (déjà arrivé avec
 // gemini-2.5-flash) coupait toute l'IA jusqu'à un redéploiement. Les modèles se règlent dans wrangler-ai.toml
 // (AI_MODEL, AI_MODEL_FALLBACK). Le second n'est essayé que si le premier répond 404 (retiré) ou reste en 429/503.
@@ -134,8 +153,8 @@ async function handleRequest(request, env) {
       // Correctif (27/07/2026) : ai.js envoie un champ nommé `maxTokens`
       // (camelCase) ; le Worker doit relire ce même nom (pas `max_tokens`,
       // c'est le nom attendu par le fournisseur d'IA plus bas qui compte).
-      const bodyText = await request.text();
-      if (bodyText.length > MAX_BODY_BYTES) {
+      const bodyText = await readBodyCapped(request, MAX_BODY_BYTES);
+      if (bodyText === null) {
         return jsonError(413, 'Demande trop volumineuse.', corsHeaders);
       }
       let parsed;
@@ -176,6 +195,20 @@ async function handleRequest(request, env) {
           status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': '3600' }
         });
       }
+      // Plafond global, pris seulement après celui du profil : un profil refusé ne consomme pas le quota commun.
+      const globalLimit = Number(env.AI_DAILY_GLOBAL_LIMIT) > 0 ? Number(env.AI_DAILY_GLOBAL_LIMIT) : DEFAULT_GLOBAL_LIMIT;
+      const total = await takeDailyCall(env, GLOBAL_PID, globalLimit);
+      if (!total.ok) {
+        await refundDailyCall(env, GLOBAL_PID);
+        if (quota.counted) await refundDailyCall(env, pid);
+        return new Response(JSON.stringify({ error: { message: `Limite quotidienne d'appels IA atteinte pour l'ensemble des profils (${globalLimit}). Elle se renouvelle demain.`, code: 'daily-limit' } }), {
+          status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': '3600' }
+        });
+      }
+      const rendre = async () => {
+        if (quota.counted) await refundDailyCall(env, pid);
+        if (total.counted) await refundDailyCall(env, GLOBAL_PID);
+      };
       let resp = null;
       for (let i = 0; i < models.length; i++) {
       resp = await callUpstream(
@@ -210,11 +243,11 @@ async function handleRequest(request, env) {
       }
 
       if (!resp) {
-        if (quota.counted) await refundDailyCall(env, pid);
+        await rendre();
         return jsonError(504, "Le service IA ne répond pas (délai dépassé). Réessayez dans un instant.", corsHeaders);
       }
       if (!resp.ok) {
-        if (quota.counted) await refundDailyCall(env, pid); // un appel refusé par le fournisseur ne compte pas dans le plafond
+        await rendre(); // un appel refusé par le fournisseur ne compte pas dans le plafond
         // AUD-06-010 : le détail du fournisseur (quota, projet, configuration) n'est PLUS renvoyé au navigateur ;
         // il reste dans le journal (code seulement, voir logEvent). Message générique, 429 distingué pour l'utilisateur.
         const message = resp.status === 429

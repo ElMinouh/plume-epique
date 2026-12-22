@@ -29,7 +29,7 @@ enabled = true
 
 # v9.74.0 (audit AUD-07-015) — plafond quotidien d'appels IA par profil : le compteur (table ai_usage) vit dans la base D1
 # de la synchronisation (même base, binding « DB »). Sans cette liaison le plafond est ignoré. AI_DAILY_LIMIT (variable,
-# facultative) change le plafond (200 par défaut).
+# facultative) change le plafond (200 par défaut). AI_DAILY_GLOBAL_LIMIT : plafond tous profils confondus (600 par défaut).
 [[d1_databases]]
 binding = "DB"
 database_name = "plume-sync"

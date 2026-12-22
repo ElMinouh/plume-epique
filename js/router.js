@@ -17,7 +17,7 @@
 // Les deux vivent dans des contextes séparés (page vs Service Worker), ils
 // ne peuvent pas se partager une même variable.
 // ═══════════════════════════════════════════════════════
-const APP_VERSION = '10.4.1';
+const APP_VERSION = '10.4.2';
 
 // ═══════════════════════════════════════════════════════
 // INDEXEDDB
@@ -1321,7 +1321,8 @@ async function loadData(key) {
   // nouvel appareil découvrant un profil existant) — on attend le Worker.
   const { data: remote, version: remoteVersion } = await syncPull(key);
   if (remote !== undefined && remote !== null) {
-    if (idbStore) await idbStore.put('data', remote, key);
+    // AUD-12 DEC-025 : écriture commune (IndexedDB ou localStorage) ; un stockage plein n'empêche pas de continuer.
+    try { await writeLocalOnly(key, remote); } catch (e) { console.warn('Copie locale impossible', e && e.name); }
     if (remoteVersion !== null) setSyncVersion(key, remoteVersion);
     // v9.53.1 — adoption réelle (premier accès) : base commune posée ici, plus dans syncPull.
     await markRemoteAdopted(key, remote);

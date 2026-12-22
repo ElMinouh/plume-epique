@@ -105,3 +105,7 @@ Plus d'audit interne complet. Un nouveau contrôle n'a lieu que sur déclencheur
 Chaque onglet garde sa copie du manuscrit en mémoire : deux onglets sur le même manuscrit s'écrasaient (reproduit). Choix : verrous du navigateur (Web Locks, `claimDocTab` / `withTabLock` dans `js/schema.js`) ; le second onglet refuse d'ouvrir. Écarté : fusionner les deux copies (risque plus grand que le défaut). Non couverts : renommer ou supprimer depuis la bibliothèque d'un autre onglet, fusions d'index faites par la synchro en arrière-plan, navigateur sans Web Locks.
 
 Autres constats de la relecture, laissés en l'état : quota IA contournable en changeant d'identifiant de profil (suppose la clé de la famille) ; image R2 écrite avant sa fiche (une clé = une image) ; profil en mémoire non rafraîchi après récupération (aucune conséquence trouvée).
+
+## Seconde relecture croisée (22/12/2026, v10.4.2, AUD-12 DEC-025)
+
+Relecture par ChatGPT (code d'avant la v10.4.0) : aucun défaut critique. Corrigés : plafond IA global (600/jour, `AI_DAILY_GLOBAL_LIMIT`), corps de demande IA borné pendant la lecture, copie locale des données reçues sans IndexedDB. Laissés : image R2 écrite avant sa fiche (il faudrait deux premiers envois strictement simultanés de la même image ; l'application envoie toujours en version 0, le serveur refuse le second) ; points déjà décidés (AUD-06-003, 005, 007).
