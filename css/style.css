@@ -1506,6 +1506,15 @@ button.gn-pg-select{background:none;border:none;font-family:inherit;padding:2px 
    Le fond de page reste, lui, bien réel : il fait partie du visuel imprimé. */
 .gn-page-canvas.gn-export-mode{background-image:none;box-shadow:none;border-radius:0;}
 .gn-zone-wrap{position:absolute;inset:0;}
+/* Mode Lecture du roman graphique (v10.5.0, js/gn-lecture.js) : feuille à la taille de référence de l'éditeur, agrandie par JS. */
+.gn-reading .gn-read-box{width:min(960px,100%);height:100%;display:flex;flex-direction:column;gap:12px;padding:12px;}
+.gn-read-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:var(--text);}
+.gn-read-bar [aria-disabled="true"]{opacity:.5;cursor:default;}
+.gn-read-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;}
+.gn-read-sheet{position:relative;}
+.gn-read-page{position:absolute;top:0;left:0;width:440px;transform-origin:top left;visibility:hidden;}
+.gn-read-page.gn-read-ready{visibility:visible;}
+.gn-read-page .gn-zone-txt{cursor:auto;}
 .gn-zone-wrap-preview{top:32px;height:calc(100% - 32px);}
 .gn-preview-banner{position:absolute;top:0;left:0;right:0;z-index:5;
   background:linear-gradient(100deg,var(--accent),var(--accent));color:#fff;font-size:var(--fs-2xs);

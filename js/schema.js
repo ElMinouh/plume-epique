@@ -350,7 +350,7 @@ const DOC_TYPES = {
     label: 'Roman graphique',
     shortcuts: [['Déplacer le bloc sélectionné de 1 %', 'Flèches'], ['Déplacer de 5 %', 'Maj+Flèches'], ['Supprimer le bloc sélectionné', 'Suppr'],
       ['Déplacer une page (focus sur son numéro)', 'Alt+↑/↓'], ['Annuler', 'Ctrl+Z'], ['Rétablir', 'Ctrl+Y'],
-      ['Rechercher dans le texte des pages', 'Ctrl+F'], ['Sauvegarder immédiatement', 'Ctrl+S'], ['Exporter le livre', 'Ctrl+E']],
+      ['Rechercher dans le texte des pages', 'Ctrl+F'], ['Mode Lecture : page précédente ou suivante', '←/→'], ['Sauvegarder immédiatement', 'Ctrl+S'], ['Exporter le livre', 'Ctrl+E']],
     shortcutsNote: 'Le placement libre des images et des textes se fait sur grand écran (plus de 900 px de large). Sur tablette ou téléphone, vous choisissez un gabarit et remplacez les images.',
     tours: false,               // premiers pas et visite complète ne décrivent pas cet écran
     saveNow() { saveGraphicNovel(true); },

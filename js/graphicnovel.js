@@ -388,6 +388,7 @@ function ensureGraphicNovelScreen() {
         <button class="gn-icon-btn" id="gn-redo-btn" title="Rétablir (Ctrl+Y)" aria-label="Rétablir" disabled>${icon('redo-2')}</button>
         <button class="gn-icon-btn gn-labeled" id="gn-add-image-btn" title="Ajouter une image libre sur la page" aria-label="Ajouter une image">${icon('image-plus')}<span class="gn-btn-label">Image</span></button>
         <button class="gn-icon-btn gn-labeled" id="gn-add-text-btn" title="Ajouter un bloc de texte libre sur la page" aria-label="Ajouter un bloc de texte">${icon('type')}<span class="gn-btn-label">Texte</span></button>
+        <button class="gn-icon-btn gn-labeled" id="gn-read-btn" title="Lire le livre sans les outils d'édition" aria-label="Lecture">${icon('book-open')}<span class="gn-btn-label">Lecture</span></button>
         <button class="gn-icon-btn gn-labeled gn-active" id="gn-grid-toggle" title="Grille magnétique (alignement précis)" aria-label="Grille magnétique" aria-pressed="true">${icon('layout-grid')}<span class="gn-btn-label">Grille</span></button>
         <button class="gn-icon-btn gn-trash-btn" id="gn-trash-btn" title="Corbeille (pages et éléments supprimés, récupérables 30 jours)" aria-label="Corbeille">${icon('trash-2')}<span class="trash-badge" id="gn-trash-badge"></span></button>
         <!-- v9.86.0 (AUD-09-004) : thème et aide restent accessibles depuis cet écran (l'en-tête de l'application est masqué ici). -->
@@ -458,6 +459,7 @@ function gnWireEvents() {
   document.getElementById('gn-theme-btn').addEventListener('click', () => toggleMode());
   document.getElementById('gn-help-btn').addEventListener('click', () => openShortcutsHelp());
   updateThemeToggleLabel();
+  document.getElementById('gn-read-btn').addEventListener('click', gnOpenReading);
   document.getElementById('gn-grid-toggle').addEventListener('click', e => {
     _gnSnapGrid = !_gnSnapGrid;
     e.currentTarget.classList.toggle('gn-active', _gnSnapGrid);
@@ -760,13 +762,15 @@ function gnRenderGabaritsPanel() {
 // rendu "propre" pour la capture haute résolution — aucune poignée/mini-
 // barre/grille, et les éléments vides (image sans imageId, texte sans
 // contenu) ne sont pas dessinés du tout (page de fond visible à la place).
-async function gnRenderCanvas(exportMode) {
-  const canvas = document.getElementById('gn-canvas');
+// cible + pageCible (mode Lecture, js/gn-lecture.js) : dessine une autre page dans une autre feuille, sans rien changer à l'éditeur.
+async function gnRenderCanvas(exportMode, cible, pageCible) {
+  const canvas = cible || document.getElementById('gn-canvas');
+  const page = pageCible || db.pages[_gnActivePage];
   canvas.innerHTML = '';
   // Fond de page (Lot 1) : longhand backgroundColor, jamais le raccourci
   // "background" — sinon ça écraserait aussi background-image (la grille
   // pointillée d'édition, posée par la classe CSS .gn-page-canvas).
-  canvas.style.backgroundColor = (db.pages[_gnActivePage] && db.pages[_gnActivePage].background) || '';
+  canvas.style.backgroundColor = (page && page.background) || '';
   const preview = !!_gnPreviewGabarit && !exportMode;
   let elements;
   if (preview) {
@@ -778,7 +782,7 @@ async function gnRenderCanvas(exportMode) {
     banner.querySelector('#gn-apply-gab').addEventListener('click', gnApplyPreviewGabarit);
     elements = gab ? gab.build() : [];
   } else {
-    elements = db.pages[_gnActivePage].elements;
+    elements = page.elements;
   }
   const wrap = document.createElement('div');
   wrap.className = 'gn-zone-wrap';
@@ -794,7 +798,7 @@ async function gnRenderCanvas(exportMode) {
     zone.style.left = el.x + '%'; zone.style.top = el.y + '%';
     zone.style.width = el.w + '%'; zone.style.height = el.h + '%';
     zone.dataset.elId = el.id || '';
-    if (!preview && el.id === _gnSelectedElId) zone.classList.add('gn-selected');
+    if (!preview && !exportMode && el.id === _gnSelectedElId) zone.classList.add('gn-selected');
     if (el.type === 'image') {
       if (el.type === 'image' && el.frameShape && el.frameShape !== 'rect') zone.classList.add('gn-shape-' + el.frameShape);
       if (el.imageId) {
@@ -919,7 +923,7 @@ async function gnRenderCanvas(exportMode) {
     safe.style.bottom = GN_SAFE_MARGIN_PCT_H + '%';
     canvas.appendChild(safe);
   }
-  canvas.onclick = gnDeselectOnBackdrop;
+  if (!cible) canvas.onclick = gnDeselectOnBackdrop;
   if (!exportMode) { gnRenderImageProps(); gnRenderTextProps(); }
 }
 
@@ -1675,6 +1679,15 @@ const GN_SAFE_MARGIN_PCT_W = (GN_SAFE_MARGIN_MM / GN_PDF_TRIM_MM.w * 100).toFixe
 const GN_SAFE_MARGIN_PCT_H = (GN_SAFE_MARGIN_MM / GN_PDF_TRIM_MM.h * 100).toFixed(2);
 
 // Points d'entrée de l'export : le module js/gn-export.js n'est téléchargé qu'au premier clic.
+// Mode Lecture : module js/gn-lecture.js chargé au premier clic (v10.5.0, AUD-12 DEC-020).
+let _gnReadingLoading = null;
+async function gnOpenReading() {
+  if (!window.GN_LECTURE) {
+    if (!_gnReadingLoading) _gnReadingLoading = import('./gn-lecture.js').catch(e => { _gnReadingLoading = null; toast('Impossible de charger le mode Lecture. Vérifiez la connexion puis réessayez.'); throw e; });
+    await _gnReadingLoading;
+  }
+  window.GN_LECTURE.open();
+}
 async function gnOpenExportOptionsModal() { await ensureGnExport(); window.GN_EXPORT.openOptions(); }
 async function gnOpenBookExportModal() { await ensureGnExport(); window.GN_EXPORT.openBook(); }
 let _gnExportLoading = null;

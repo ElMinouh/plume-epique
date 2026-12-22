@@ -44,6 +44,13 @@ async function creerProjet(page, libelle) {
   await page.click(`text=${libelle}`);
 }
 
+// Désélectionner puis cliquer le bloc : la frappe juste après l'ajout est perdue (défaut connu, voir docs/BILAN-AUDIT-12.md).
+async function saisirDernierBloc(page, texte) {
+  await page.locator('#gn-canvas').click({ position: { x: 5, y: 5 } });
+  await page.locator('#gn-canvas [contenteditable="true"]').last().click();
+  await page.keyboard.type(texte);
+}
+
 const nbInert = page => page.evaluate(() => document.querySelectorAll('[inert]').length);
 
 // Pause plus longue que le second passage du détecteur de fenêtres (240 ms, notifications.js) : on contrôle l'état STABLE.
@@ -380,6 +387,47 @@ test.describe('Parcours navigateur', () => {
       expect(erreurs).toEqual([]);
     });
   }
+
+  // AUD-12 DEC-020 (parité, lot 2) : feuilleter le livre sans les outils, en lecture seule.
+  test('roman graphique : le mode Lecture affiche les pages sans outils, se feuillette et se ferme sans rien modifier', async ({ page }) => {
+    const erreurs = surveillerErreurs(page);
+    await ouvrirBibliotheque(page);
+    await creerProjet(page, 'Roman graphique');
+    await page.click('#gn-add-text-btn');
+    await saisirDernierBloc(page, 'Première planche');
+    await page.click('#gn-page-add');
+    await page.click('#gn-add-text-btn');
+    await saisirDernierBloc(page, 'Seconde planche');
+    await page.click('#gn-page-prev');
+    const avant = await page.evaluate(() => JSON.stringify(db.pages));
+
+    await page.click('#gn-read-btn');
+    const lecture = page.locator('#gn-reading-overlay');
+    const planche = lecture.locator('.gn-page-canvas');
+    await expect(planche).toContainText('Première planche');
+    await expect(lecture.locator('.gn-read-label')).toHaveText('Page 1 sur 2');
+    expect(await planche.locator('[contenteditable="true"], button, .gn-handle, .gn-mini-toolbar, .gn-safe-zone, .gn-zone-empty').count()).toBe(0);
+    expect(await page.evaluate(() => document.getElementById('gn-reading-overlay').contains(document.activeElement))).toBe(true);
+    const boite = await planche.boundingBox();
+    expect(boite.height).toBeLessThanOrEqual(page.viewportSize().height);
+    await page.keyboard.press('ArrowRight');
+    await expect(planche).toContainText('Seconde planche');
+    await expect(lecture.locator('.gn-read-label')).toHaveText('Page 2 sur 2');
+    await page.keyboard.press('ArrowRight');
+    await expect(lecture.locator('.gn-read-label')).toHaveText('Page 2 sur 2');
+    await page.keyboard.press('Delete');
+    await page.keyboard.press('Control+z');
+    await lecture.getByRole('button', { name: 'Page précédente' }).click();
+    await expect(planche).toContainText('Première planche');
+    await page.addScriptTag({ path: AXE });
+    expect(await page.evaluate(async () => (await axe.run('#gn-reading-overlay', { runOnly: ['wcag2a', 'wcag2aa', 'wcag22aa'] })).violations.map(v => v.id))).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(lecture).toHaveCount(0);
+    expect(await page.evaluate(() => JSON.stringify(db.pages))).toBe(avant);
+    await stabiliser(page);
+    expect(await nbInert(page)).toBe(0);
+    expect(erreurs).toEqual([]);
+  });
 
   test('éditeur : la correction orthographique est activée par défaut', async ({ page }) => {
     const erreurs = surveillerErreurs(page);
