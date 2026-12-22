@@ -450,6 +450,42 @@ test.describe('Parcours navigateur', () => {
     expect(erreurs).toEqual([]);
   });
 
+  // AUD-12 DEC-020 (parité, lot 3) : renommer un personnage dans tout le livre, annulable en une fois.
+  test('roman graphique : remplacer agit sur toutes les pages, annonce le nombre et s\'annule en une fois', async ({ page }) => {
+    const erreurs = surveillerErreurs(page);
+    await ouvrirBibliotheque(page);
+    await creerProjet(page, 'Roman graphique');
+    await page.click('#gn-add-text-btn');
+    await saisirDernierBloc(page, 'Léa rit. Léandre dort.');
+    await page.click('#gn-page-add');
+    await page.click('#gn-add-text-btn');
+    await saisirDernierBloc(page, 'léa part avec Léa.');
+    const textes = () => page.evaluate(() => db.pages.map(p => p.elements.map(e => e.content).join('')));
+    const avant = ['Léa rit. Léandre dort.', 'léa part avec Léa.'];
+
+    await page.click('#gn-replace-btn');
+    const fenetre = page.getByRole('dialog', { name: 'Rechercher et remplacer' }).filter({ visible: true });
+    await fenetre.getByLabel('Texte à rechercher').fill('Léa');
+    await expect(fenetre.locator('.gn-replace-count')).toHaveText('4 occurrences sur 2 pages');
+    await fenetre.getByLabel('Mot entier').check();
+    await expect(fenetre.locator('.gn-replace-count')).toHaveText('3 occurrences sur 2 pages');
+    await fenetre.getByLabel('Respecter la casse').check();
+    await expect(fenetre.locator('.gn-replace-count')).toHaveText('2 occurrences sur 2 pages');
+    await fenetre.getByLabel('Respecter la casse').uncheck();
+    await fenetre.getByLabel('Texte de remplacement').fill('Zoé');
+    await page.addScriptTag({ path: AXE });
+    expect(await page.evaluate(async () => (await axe.run('#gn-replace-overlay', { runOnly: ['wcag2a', 'wcag2aa', 'wcag22aa'] })).violations.map(v => v.id))).toEqual([]);
+    await fenetre.getByRole('button', { name: 'Tout remplacer' }).click();
+    await expect(page.locator('#gn-replace-overlay')).toHaveCount(0);
+    expect(await textes()).toEqual(['Zoé rit. Léandre dort.', 'Zoé part avec Zoé.']);
+    await expect(page.locator('#gn-canvas')).toContainText('Zoé part avec Zoé.');
+    await page.click('#gn-undo-btn');
+    expect(await textes()).toEqual(avant);
+    await stabiliser(page);
+    expect(await nbInert(page)).toBe(0);
+    expect(erreurs).toEqual([]);
+  });
+
   test('éditeur : la correction orthographique est activée par défaut', async ({ page }) => {
     const erreurs = surveillerErreurs(page);
     await ouvrirBibliotheque(page);

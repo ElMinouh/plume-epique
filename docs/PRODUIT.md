@@ -61,7 +61,7 @@ série d'écriture, synchronisation, sauvegarde GitHub et JSON, exports.
 |---|---|---|
 | Correcteur orthographique (désactivé d'office) | **Comblé** en v10.4.3 (lot 1) | Des fautes partent dans le livre imprimé |
 | Mode Lecture (feuilleter le livre sans les outils) | **Comblé** en v10.5.0 (lot 2) | Relire avant d'exporter |
-| Rechercher et remplacer | **À combler** (lot 3) | Renommer un personnage oblige à corriger chaque bloc |
+| Rechercher et remplacer | **Comblé** en v10.6.0 (lot 3) | Renommer un personnage oblige à corriger chaque bloc |
 | Statut brouillon / relecture / final par page | Voulu | L'objectif en pages suffit |
 | Fiches personnages, lieux, quêtes | Voulu | Outil du roman long, coûteux à intégrer |
 | Assistant IA et synonymes | Voulu | Les textes des planches sont courts |

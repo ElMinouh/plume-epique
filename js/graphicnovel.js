@@ -389,6 +389,7 @@ function ensureGraphicNovelScreen() {
         <button class="gn-icon-btn gn-labeled" id="gn-add-image-btn" title="Ajouter une image libre sur la page" aria-label="Ajouter une image">${icon('image-plus')}<span class="gn-btn-label">Image</span></button>
         <button class="gn-icon-btn gn-labeled" id="gn-add-text-btn" title="Ajouter un bloc de texte libre sur la page" aria-label="Ajouter un bloc de texte">${icon('type')}<span class="gn-btn-label">Texte</span></button>
         <button class="gn-icon-btn gn-labeled" id="gn-read-btn" title="Lire le livre sans les outils d'édition" aria-label="Lecture">${icon('book-open')}<span class="gn-btn-label">Lecture</span></button>
+        <button class="gn-icon-btn gn-labeled" id="gn-replace-btn" title="Rechercher et remplacer dans toutes les pages" aria-label="Remplacer">${icon('replace')}<span class="gn-btn-label">Remplacer</span></button>
         <button class="gn-icon-btn gn-labeled gn-active" id="gn-grid-toggle" title="Grille magnétique (alignement précis)" aria-label="Grille magnétique" aria-pressed="true">${icon('layout-grid')}<span class="gn-btn-label">Grille</span></button>
         <button class="gn-icon-btn gn-trash-btn" id="gn-trash-btn" title="Corbeille (pages et éléments supprimés, récupérables 30 jours)" aria-label="Corbeille">${icon('trash-2')}<span class="trash-badge" id="gn-trash-badge"></span></button>
         <!-- v9.86.0 (AUD-09-004) : thème et aide restent accessibles depuis cet écran (l'en-tête de l'application est masqué ici). -->
@@ -460,6 +461,7 @@ function gnWireEvents() {
   document.getElementById('gn-help-btn').addEventListener('click', () => openShortcutsHelp());
   updateThemeToggleLabel();
   document.getElementById('gn-read-btn').addEventListener('click', gnOpenReading);
+  document.getElementById('gn-replace-btn').addEventListener('click', gnOpenReplace);
   document.getElementById('gn-grid-toggle').addEventListener('click', e => {
     _gnSnapGrid = !_gnSnapGrid;
     e.currentTarget.classList.toggle('gn-active', _gnSnapGrid);
@@ -1708,6 +1710,15 @@ async function gnOpenReading() {
     await _gnReadingLoading;
   }
   window.GN_LECTURE.open();
+}
+// Rechercher et remplacer : module js/gn-remplacer.js chargé au premier clic (v10.6.0, AUD-12 DEC-020).
+let _gnReplaceLoading = null;
+async function gnOpenReplace() {
+  if (!window.GN_REMPLACER) {
+    if (!_gnReplaceLoading) _gnReplaceLoading = import('./gn-remplacer.js').catch(e => { _gnReplaceLoading = null; toast('Impossible de charger le remplacement. Vérifiez la connexion puis réessayez.'); throw e; });
+    await _gnReplaceLoading;
+  }
+  window.GN_REMPLACER.open();
 }
 async function gnOpenExportOptionsModal() { await ensureGnExport(); window.GN_EXPORT.openOptions(); }
 async function gnOpenBookExportModal() { await ensureGnExport(); window.GN_EXPORT.openBook(); }
