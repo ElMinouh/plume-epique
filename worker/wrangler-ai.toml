@@ -18,6 +18,12 @@ compatibility_date = "2026-07-28"
 
 # v9.29.0 (audit AUD-01-016) - journaux Cloudflare (Workers Logs) : une ligne JSON par requete, sans
 # aucun contenu de texte (voir logEvent dans le Worker). Consultation : dashboard > Workers > Logs.
+# AUD-12 DEC-018 : modèle principal et modèle de repli (404, ou 429/503 persistant). Changer un modèle retiré = modifier
+# ici et pousser, sans toucher au code. Les deux doivent accepter thinkingLevel "minimal".
+[vars]
+AI_MODEL = "gemini-3.6-flash"
+AI_MODEL_FALLBACK = "gemini-3.5-flash-lite"
+
 [observability]
 enabled = true
 

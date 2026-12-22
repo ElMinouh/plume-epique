@@ -24,6 +24,13 @@ const ALLOWED_ORIGIN = 'https://plume-epique.pages.dev';
 // 429/503. Le compteur vit dans D1 (binding DB, même base que la synchro) ; sans binding ou en cas d'erreur de la base,
 // le plafond est simplement ignoré (l'IA ne doit pas tomber à cause de son compteur).
 const DEFAULT_DAILY_LIMIT = 200;
+// v10.3.0 (AUD-12 DEC-018) — REPLI DE MODÈLE. Un seul modèle écrit en dur : son retrait par Google (déjà arrivé avec
+// gemini-2.5-flash) coupait toute l'IA jusqu'à un redéploiement. Les modèles se règlent dans wrangler-ai.toml
+// (AI_MODEL, AI_MODEL_FALLBACK). Le second n'est essayé que si le premier répond 404 (retiré) ou reste en 429/503.
+// Les deux doivent accepter thinkingLevel « minimal » (gemini-3.8-flash ne l'accepte pas, vérifié le 22/12/2026).
+const DEFAULT_MODEL = 'gemini-3.6-flash';
+const DEFAULT_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_STATUSES = [404, 429, 503];
 const UPSTREAM_TIMEOUT_MS = 25000;
 const UPSTREAM_RETRY_DELAY_MS = 2000;
 let _aiUsageReady = null;
@@ -155,7 +162,9 @@ async function handleRequest(request, env) {
       // Correctif (11/09/2026, bis) : gemini-2.5-flash n'est plus proposé
       // aux nouvelles clés API ("no longer available to new users") —
       // gemini-3.6-flash est le modèle recommandé en remplacement.
-      const model = 'gemini-3.6-flash';
+      const model = env.AI_MODEL || DEFAULT_MODEL;
+      const fallback = env.AI_MODEL_FALLBACK || DEFAULT_FALLBACK_MODEL;
+      const models = fallback && fallback !== model ? [model, fallback] : [model];
       // Plafond quotidien par profil (voir l'en-tête de ce fichier) : le compteur est pris AVANT l'appel, rendu si l'appel échoue.
       const rawPid = request.headers.get('X-Plume-Profile-Id') || '';
       const pid = /^[A-Za-z0-9-]{1,80}$/.test(rawPid) ? rawPid : 'anon';
@@ -167,8 +176,10 @@ async function handleRequest(request, env) {
           status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': '3600' }
         });
       }
-      const resp = await callUpstream(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
+      let resp = null;
+      for (let i = 0; i < models.length; i++) {
+      resp = await callUpstream(
+        `https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:streamGenerateContent?alt=sse`,
         {
           method: 'POST',
           headers: {
@@ -192,6 +203,11 @@ async function handleRequest(request, env) {
           }),
         }
       );
+      // Délai dépassé : pas de repli (le navigateur abandonne à 60 s). Sinon, repli seulement si le modèle est en cause.
+      if (!resp || i === models.length - 1 || !FALLBACK_STATUSES.includes(resp.status)) break;
+      logEvent({ evt: 'ai_repli', st: resp.status, vers: models[i + 1] });
+      try { await resp.body?.cancel(); } catch (e) { /* corps déjà fermé */ }
+      }
 
       if (!resp) {
         if (quota.counted) await refundDailyCall(env, pid);

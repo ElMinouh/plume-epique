@@ -187,16 +187,16 @@ describe('015 — délai et nouvelle tentative vers Gemini', () => {
     expect(n).toBe(2);
     expect(s.compteur('aaaa-1')).toBe(1);
   });
-  it('deux 429 de suite : le 429 est relayé (message « saturé »), et rendu au compteur', async () => {
+  it('429 sur les deux modèles (repli AUD-12 DEC-018) : le 429 est relayé (message « saturé »), et rendu au compteur', async () => {
     vi.useFakeTimers();
     globalThis.fetch = vi.fn(async () => new Response('{}', { status: 429 }));
     const s = makeAi();
     const p = s.call('aaaa-1');
-    await vi.advanceTimersByTimeAsync(2100);
+    await vi.advanceTimersByTimeAsync(4100);
     const r = await p;
     expect(r.status).toBe(429);
     expect((await r.json()).error.message).toMatch(/saturé/);
-    expect(globalThis.fetch).toHaveBeenCalledTimes(2);
+    expect(globalThis.fetch).toHaveBeenCalledTimes(4);
     expect(s.compteur('aaaa-1')).toBe(0);
   });
   it('un fournisseur qui ne répond pas est coupé au bout de 25 s : 504 propre, compteur rendu', async () => {
