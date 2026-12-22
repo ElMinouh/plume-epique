@@ -15,6 +15,7 @@ Audit du 07/12/2026 sur la v9.104.0 : 32 décisions (DEC-001 à DEC-032), score 
 | DEC-007, DEC-017 | Revue trimestrielle unique ; kit de continuité | — | **refusés par le propriétaire le 08/12/2026** (voir `docs/RISQUES.md`) |
 | DEC-001, 008, 009, 010, 011, 014, 016, 026 | Validation humaine, réexamen sécurité, indicateurs, budget manuscrit, e2e multi-navigateurs, mesure d'usage, mobile bas de gamme, relecture crypto | — | **refusés par le propriétaire le 08/12/2026** (voir `docs/RISQUES.md`) |
 | DEC-005 | Découper les trois gros fichiers | v10.1.0 et v10.2.0 (lots 1 et 2) | **clos le 08/12/2026** (voir `docs/DECISIONS.md`) : exports du roman graphique dans `js/gn-export.js` (`graphicnovel.js` 141 → 115 Ko) ; panneau Système et interface des conflits dans `js/lib-systeme.js` (`library.js` 124 → 111 Ko). La grille et l'étagère de `library.js` ne sont pas extraites : elles servent dès l'ouverture de la bibliothèque. `router.js` (131 Ko, dont le moteur de synchronisation) n'est volontairement pas touché ; la cible « moins de 100 Ko » est remplacée par un seuil de découpage à 140 Ko |
-| Autres (DEC-012, 013, 015, 018 à 025, 027 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
+| DEC-012 | Tests liés au texte du code | doc | **livré le 22/12/2026** (option A) : règle « un nouveau test vérifie un comportement » et mesure de départ, 26,9 % des assertions sur le texte du code ; les anciens tests ne sont pas réécrits |
+| Autres (DEC-013, 015, 020, 022 à 024, 027 à 032) | Présentées dans le rapport | — | pas encore validées par le propriétaire |
 
 Note de version : 10.0.0 est un choix du propriétaire (07/12/2026) ; aucune rupture de format de données.
